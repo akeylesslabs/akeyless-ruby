@@ -28,7 +28,7 @@ GEM
     psych (4.0.3)
       stringio
     rainbow (3.1.1)
-    rake (13.0.6)
+    rake (13.4.2)
     rspec (3.11.0)
       rspec-core (~> 3.11.0)
       rspec-expectations (~> 3.11.0)
@@ -58,11 +58,12 @@ GEM
 
 PLATFORMS
   aarch64-linux
+  x86_64-linux
 
 DEPENDENCIES
   akeyless!
   pry-byebug
-  rake (~> 13.0.1)
+  rake (~> 13.4.2)
   rspec (~> 3.6, >= 3.6.0)
   rubocop (~> 0.66.0)
 
