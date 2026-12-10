@@ -2641,13 +2641,4 @@ lib/akeyless/models/windows_service_attributes.rb
 lib/akeyless/models/windows_target_details.rb
 lib/akeyless/models/zero_ssl_target_details.rb
 lib/akeyless/version.rb
-spec/models/ai_connector_add_spec.rb
-spec/models/ai_connector_list_spec.rb
-spec/models/ai_connector_output_spec.rb
-spec/models/ai_connector_remove_spec.rb
-spec/models/ara_allowed_hosts_spec.rb
-spec/models/generic_acme_target_details_spec.rb
-spec/models/oracle_standby_details_spec.rb
-spec/models/target_create_generic_acme_spec.rb
-spec/models/target_update_generic_acme_spec.rb
 spec/spec_helper.rb
