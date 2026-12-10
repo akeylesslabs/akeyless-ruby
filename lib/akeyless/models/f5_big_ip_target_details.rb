@@ -16,6 +16,8 @@ require 'time'
 module Akeyless
   # F5BigIpTargetDetails defines details related to connecting to an F5 BIG-IP appliance
   class F5BigIpTargetDetails
+    attr_accessor :custom_fields
+
     # F5 password
     attr_accessor :password
 
@@ -28,6 +30,7 @@ module Akeyless
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
+        :'custom_fields' => :'custom_fields',
         :'password' => :'password',
         :'url' => :'url',
         :'username' => :'username'
@@ -42,6 +45,7 @@ module Akeyless
     # Attribute type mapping.
     def self.openapi_types
       {
+        :'custom_fields' => :'Hash<String, String>',
         :'password' => :'String',
         :'url' => :'String',
         :'username' => :'String'
@@ -68,6 +72,12 @@ module Akeyless
         end
         h[k.to_sym] = v
       }
+
+      if attributes.key?(:'custom_fields')
+        if (value = attributes[:'custom_fields']).is_a?(Hash)
+          self.custom_fields = value
+        end
+      end
 
       if attributes.key?(:'password')
         self.password = attributes[:'password']
@@ -102,6 +112,7 @@ module Akeyless
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
+          custom_fields == o.custom_fields &&
           password == o.password &&
           url == o.url &&
           username == o.username
@@ -116,7 +127,7 @@ module Akeyless
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [password, url, username].hash
+      [custom_fields, password, url, username].hash
     end
 
     # Builds the object from hash

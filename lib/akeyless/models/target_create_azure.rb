@@ -27,6 +27,9 @@ module Akeyless
     # Type of connection [credentials/cloud-identity]
     attr_accessor :connection_type
 
+    # Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    attr_accessor :custom_field
+
     # Protection from accidental deletion of this object [true/false]
     attr_accessor :delete_protection
 
@@ -82,6 +85,7 @@ module Akeyless
         :'client_id' => :'client-id',
         :'client_secret' => :'client-secret',
         :'connection_type' => :'connection-type',
+        :'custom_field' => :'custom-field',
         :'delete_protection' => :'delete_protection',
         :'description' => :'description',
         :'json' => :'json',
@@ -113,6 +117,7 @@ module Akeyless
         :'client_id' => :'String',
         :'client_secret' => :'String',
         :'connection_type' => :'String',
+        :'custom_field' => :'Hash<String, String>',
         :'delete_protection' => :'String',
         :'description' => :'String',
         :'json' => :'Boolean',
@@ -171,6 +176,12 @@ module Akeyless
         self.connection_type = attributes[:'connection_type']
       else
         self.connection_type = 'credentials'
+      end
+
+      if attributes.key?(:'custom_field')
+        if (value = attributes[:'custom_field']).is_a?(Hash)
+          self.custom_field = value
+        end
       end
 
       if attributes.key?(:'delete_protection')
@@ -271,6 +282,7 @@ module Akeyless
           client_id == o.client_id &&
           client_secret == o.client_secret &&
           connection_type == o.connection_type &&
+          custom_field == o.custom_field &&
           delete_protection == o.delete_protection &&
           description == o.description &&
           json == o.json &&
@@ -298,7 +310,7 @@ module Akeyless
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [azure_cloud, client_id, client_secret, connection_type, delete_protection, description, json, key, lock_on_read, lock_ttl, max_versions, name, resource_group_name, resource_name, rotate_on_unlock, subscription_id, tenant_id, token, uid_token, use_gw_cloud_identity].hash
+      [azure_cloud, client_id, client_secret, connection_type, custom_field, delete_protection, description, json, key, lock_on_read, lock_ttl, max_versions, name, resource_group_name, resource_name, rotate_on_unlock, subscription_id, tenant_id, token, uid_token, use_gw_cloud_identity].hash
     end
 
     # Builds the object from hash

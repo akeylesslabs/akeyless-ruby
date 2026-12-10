@@ -21,6 +21,8 @@ module Akeyless
 
     attr_accessor :client_key
 
+    attr_accessor :k8s_target_id
+
     attr_accessor :namespace
 
     attr_accessor :password
@@ -39,6 +41,7 @@ module Akeyless
         :'ca' => :'ca',
         :'client_cert' => :'client_cert',
         :'client_key' => :'client_key',
+        :'k8s_target_id' => :'k8s_target_id',
         :'namespace' => :'namespace',
         :'password' => :'password',
         :'server' => :'server',
@@ -59,6 +62,7 @@ module Akeyless
         :'ca' => :'Array<Integer>',
         :'client_cert' => :'Array<Integer>',
         :'client_key' => :'Array<Integer>',
+        :'k8s_target_id' => :'Integer',
         :'namespace' => :'String',
         :'password' => :'String',
         :'server' => :'String',
@@ -105,6 +109,10 @@ module Akeyless
         if (value = attributes[:'client_key']).is_a?(Array)
           self.client_key = value
         end
+      end
+
+      if attributes.key?(:'k8s_target_id')
+        self.k8s_target_id = attributes[:'k8s_target_id']
       end
 
       if attributes.key?(:'namespace')
@@ -155,6 +163,7 @@ module Akeyless
           ca == o.ca &&
           client_cert == o.client_cert &&
           client_key == o.client_key &&
+          k8s_target_id == o.k8s_target_id &&
           namespace == o.namespace &&
           password == o.password &&
           server == o.server &&
@@ -172,7 +181,7 @@ module Akeyless
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [ca, client_cert, client_key, namespace, password, server, skip_system, token, username].hash
+      [ca, client_cert, client_key, k8s_target_id, namespace, password, server, skip_system, token, username].hash
     end
 
     # Builds the object from hash

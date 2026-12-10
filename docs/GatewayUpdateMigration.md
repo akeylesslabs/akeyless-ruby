@@ -81,7 +81,7 @@
 | **si_users_path_template** | **String** | Path location template for migrating users as Rotated Secrets e.g.: .../Users/{{COMPUTER_NAME}}/{{USERNAME}} (Relevant only for Server Inventory migration) |  |
 | **skip_dry_run** | **String** | Skip dry-run validation for rotated secrets created for Local and Domain users (Relevant only for Active Directory migration) | [optional][default to &#39;false&#39;] |
 | **target_location** | **String** | Target location in Akeyless for imported secrets |  |
-| **target_name** | **String** | Name of existing target to use to create the migration | [optional] |
+| **target_name** | **String** | Name of an existing target whose credentials the migration uses instead of typed-in credentials (relevant only for AWS, Azure Key Vault, GCP, HashiCorp Vault and K8s migrations) | [optional] |
 | **token** | **String** | Authentication token (see &#x60;/auth&#x60; and &#x60;/configure&#x60;) | [optional] |
 | **uid_token** | **String** | The universal identity token, Required only for universal_identity authentication | [optional] |
 | **usc_name** | **String** | Universal Secret Connector name | [optional] |

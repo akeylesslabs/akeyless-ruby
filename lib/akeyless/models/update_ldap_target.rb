@@ -25,6 +25,9 @@ module Akeyless
     # Deprecated - use description
     attr_accessor :comment
 
+    # Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    attr_accessor :custom_field
+
     # Description of the object
     attr_accessor :description
 
@@ -85,6 +88,7 @@ module Akeyless
         :'bind_dn' => :'bind-dn',
         :'bind_dn_password' => :'bind-dn-password',
         :'comment' => :'comment',
+        :'custom_field' => :'custom-field',
         :'description' => :'description',
         :'json' => :'json',
         :'keep_prev_version' => :'keep-prev-version',
@@ -117,6 +121,7 @@ module Akeyless
         :'bind_dn' => :'String',
         :'bind_dn_password' => :'String',
         :'comment' => :'String',
+        :'custom_field' => :'Hash<String, String>',
         :'description' => :'String',
         :'json' => :'Boolean',
         :'keep_prev_version' => :'String',
@@ -173,6 +178,12 @@ module Akeyless
 
       if attributes.key?(:'comment')
         self.comment = attributes[:'comment']
+      end
+
+      if attributes.key?(:'custom_field')
+        if (value = attributes[:'custom_field']).is_a?(Hash)
+          self.custom_field = value
+        end
       end
 
       if attributes.key?(:'description')
@@ -297,6 +308,7 @@ module Akeyless
           bind_dn == o.bind_dn &&
           bind_dn_password == o.bind_dn_password &&
           comment == o.comment &&
+          custom_field == o.custom_field &&
           description == o.description &&
           json == o.json &&
           keep_prev_version == o.keep_prev_version &&
@@ -326,7 +338,7 @@ module Akeyless
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [bind_dn, bind_dn_password, comment, description, json, keep_prev_version, key, ldap_ca_cert, ldap_url, lock_on_read, lock_ttl, max_versions, name, new_name, rotate_on_unlock, server_type, token, token_expiration, uid_token, update_version, username].hash
+      [bind_dn, bind_dn_password, comment, custom_field, description, json, keep_prev_version, key, ldap_ca_cert, ldap_url, lock_on_read, lock_ttl, max_versions, name, new_name, rotate_on_unlock, server_type, token, token_expiration, uid_token, update_version, username].hash
     end
 
     # Builds the object from hash

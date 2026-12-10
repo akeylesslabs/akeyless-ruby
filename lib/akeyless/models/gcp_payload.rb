@@ -17,6 +17,8 @@ module Akeyless
   class GCPPayload
     attr_accessor :gcp_credentials_json
 
+    attr_accessor :gcp_target_id
+
     attr_accessor :project_id
 
     attr_accessor :use_gw_cloud_identity
@@ -25,6 +27,7 @@ module Akeyless
     def self.attribute_map
       {
         :'gcp_credentials_json' => :'gcp_credentials_json',
+        :'gcp_target_id' => :'gcp_target_id',
         :'project_id' => :'project_id',
         :'use_gw_cloud_identity' => :'use_gw_cloud_identity'
       }
@@ -39,6 +42,7 @@ module Akeyless
     def self.openapi_types
       {
         :'gcp_credentials_json' => :'String',
+        :'gcp_target_id' => :'Integer',
         :'project_id' => :'String',
         :'use_gw_cloud_identity' => :'Boolean'
       }
@@ -67,6 +71,10 @@ module Akeyless
 
       if attributes.key?(:'gcp_credentials_json')
         self.gcp_credentials_json = attributes[:'gcp_credentials_json']
+      end
+
+      if attributes.key?(:'gcp_target_id')
+        self.gcp_target_id = attributes[:'gcp_target_id']
       end
 
       if attributes.key?(:'project_id')
@@ -99,6 +107,7 @@ module Akeyless
       return true if self.equal?(o)
       self.class == o.class &&
           gcp_credentials_json == o.gcp_credentials_json &&
+          gcp_target_id == o.gcp_target_id &&
           project_id == o.project_id &&
           use_gw_cloud_identity == o.use_gw_cloud_identity
     end
@@ -112,7 +121,7 @@ module Akeyless
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [gcp_credentials_json, project_id, use_gw_cloud_identity].hash
+      [gcp_credentials_json, gcp_target_id, project_id, use_gw_cloud_identity].hash
     end
 
     # Builds the object from hash

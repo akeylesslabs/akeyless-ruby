@@ -26,10 +26,10 @@ module Akeyless
     # Protection from accidental deletion of this object [true/false]
     attr_accessor :delete_protection
 
-    # Destination path for SCEP-issued leaf certificates. Not derived from the CA certificate item path.
+    # Optional destination path, used only when SCEP is provisioned, for certificates issued by the new issuer through regular PKI issuance. SCEP-issued certificates are never stored. Not derived from the CA certificate item path.
     attr_accessor :destination_path
 
-    # Enable the fixed SCEP Stage 1 profile
+    # Enable SCEP issuance for static or dynamic challenge type
     attr_accessor :enable_scep
 
     # Extended key usage for future leaf issuance (serverauth / clientauth / codesigning)
@@ -47,7 +47,13 @@ module Akeyless
     # Parent PKI certificate issuer name
     attr_accessor :parent_ca_name
 
-    # SCEP static challenge password. Request-only; never returned
+    # Existing Azure target to associate for dynamic SCEP mode
+    attr_accessor :scep_azure_target
+
+    # SCEP challenge type. Supported values: static and dynamic
+    attr_accessor :scep_challenge_type
+
+    # SCEP static challenge password. Request-only; never returned. Not allowed for intune.
     attr_accessor :scep_password
 
     # The number of fragments that the DFC key will be split into
@@ -76,6 +82,8 @@ module Akeyless
         :'max_path_len' => :'max-path-len',
         :'name' => :'name',
         :'parent_ca_name' => :'parent-ca-name',
+        :'scep_azure_target' => :'scep-azure-target',
+        :'scep_challenge_type' => :'scep-challenge-type',
         :'scep_password' => :'scep-password',
         :'split_level' => :'split-level',
         :'token' => :'token',
@@ -103,6 +111,8 @@ module Akeyless
         :'max_path_len' => :'Integer',
         :'name' => :'String',
         :'parent_ca_name' => :'String',
+        :'scep_azure_target' => :'String',
+        :'scep_challenge_type' => :'String',
         :'scep_password' => :'String',
         :'split_level' => :'Integer',
         :'token' => :'String',
@@ -184,6 +194,14 @@ module Akeyless
         self.parent_ca_name = attributes[:'parent_ca_name']
       end
 
+      if attributes.key?(:'scep_azure_target')
+        self.scep_azure_target = attributes[:'scep_azure_target']
+      end
+
+      if attributes.key?(:'scep_challenge_type')
+        self.scep_challenge_type = attributes[:'scep_challenge_type']
+      end
+
       if attributes.key?(:'scep_password')
         self.scep_password = attributes[:'scep_password']
       end
@@ -243,6 +261,8 @@ module Akeyless
           max_path_len == o.max_path_len &&
           name == o.name &&
           parent_ca_name == o.parent_ca_name &&
+          scep_azure_target == o.scep_azure_target &&
+          scep_challenge_type == o.scep_challenge_type &&
           scep_password == o.scep_password &&
           split_level == o.split_level &&
           token == o.token &&
@@ -259,7 +279,7 @@ module Akeyless
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [alg, allowed_domains, common_name, delete_protection, destination_path, enable_scep, extended_key_usage, json, max_path_len, name, parent_ca_name, scep_password, split_level, token, ttl, uid_token].hash
+      [alg, allowed_domains, common_name, delete_protection, destination_path, enable_scep, extended_key_usage, json, max_path_len, name, parent_ca_name, scep_azure_target, scep_challenge_type, scep_password, split_level, token, ttl, uid_token].hash
     end
 
     # Builds the object from hash

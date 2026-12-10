@@ -36,7 +36,12 @@
 | **mongodb_uri_options** | **String** | MongoDB server URI options | [optional] |
 | **name** | **String** | Target name |  |
 | **new_name** | **String** | New target name | [optional] |
+| **oracle_failover_timeout** | **Integer** | Connection timeout per host in seconds, 1-60 (default 3). Requires --oracle-standby-host. | [optional] |
 | **oracle_service_name** | **String** | Oracle db service name | [optional] |
+| **oracle_standby_host** | **String** | Standby DB host. Setting it turns on Primary + Standby mode. On update, the standby flags replace the stored standby. | [optional] |
+| **oracle_standby_port** | **String** |  | [optional][default to &#39;the primary port). Requires --oracle-standby-host.&#39;] |
+| **oracle_standby_remove** | **Boolean** | Remove the standby and return the target to Single Host mode (update only). | [optional] |
+| **oracle_standby_service** | **String** |  | [optional][default to &#39;--oracle-service-name). Requires --oracle-standby-host.&#39;] |
 | **oracle_wallet_login_type** | **String** | Oracle Wallet login type (password/mtls) | [optional] |
 | **oracle_wallet_p12_file_data** | **String** | Oracle wallet p12 file data in base64 | [optional] |
 | **oracle_wallet_sso_file_data** | **String** | Oracle wallet sso file data in base64 | [optional] |
@@ -92,7 +97,12 @@ instance = Akeyless::TargetUpdateDB.new(
   mongodb_uri_options: null,
   name: null,
   new_name: null,
+  oracle_failover_timeout: null,
   oracle_service_name: null,
+  oracle_standby_host: null,
+  oracle_standby_port: null,
+  oracle_standby_remove: null,
+  oracle_standby_service: null,
   oracle_wallet_login_type: null,
   oracle_wallet_p12_file_data: null,
   oracle_wallet_sso_file_data: null,

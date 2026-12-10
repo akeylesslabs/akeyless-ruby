@@ -15,6 +15,8 @@ require 'time'
 
 module Akeyless
   class AgenticRules
+    attr_accessor :allowed_hosts
+
     # Enabled is a pointer so rules persisted before this field existed (nil) keep enforcing, rather than silently switching off.
     attr_accessor :enabled
 
@@ -28,6 +30,7 @@ module Akeyless
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
+        :'allowed_hosts' => :'allowed_hosts',
         :'enabled' => :'enabled',
         :'input_rules' => :'input_rules',
         :'output_rules' => :'output_rules',
@@ -43,6 +46,7 @@ module Akeyless
     # Attribute type mapping.
     def self.openapi_types
       {
+        :'allowed_hosts' => :'ARAAllowedHosts',
         :'enabled' => :'Boolean',
         :'input_rules' => :'Array<AgenticRule>',
         :'output_rules' => :'Array<AgenticRule>',
@@ -70,6 +74,10 @@ module Akeyless
         end
         h[k.to_sym] = v
       }
+
+      if attributes.key?(:'allowed_hosts')
+        self.allowed_hosts = attributes[:'allowed_hosts']
+      end
 
       if attributes.key?(:'enabled')
         self.enabled = attributes[:'enabled']
@@ -112,6 +120,7 @@ module Akeyless
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
+          allowed_hosts == o.allowed_hosts &&
           enabled == o.enabled &&
           input_rules == o.input_rules &&
           output_rules == o.output_rules &&
@@ -127,7 +136,7 @@ module Akeyless
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [enabled, input_rules, output_rules, quorum_enabled].hash
+      [allowed_hosts, enabled, input_rules, output_rules, quorum_enabled].hash
     end
 
     # Builds the object from hash

@@ -15,20 +15,48 @@ require 'time'
 
 module Akeyless
   class SshBastionConf
+    # Allow SSH agent forwarding through the bastion, so a session can hop on to further hosts (default false)
+    attr_accessor :allow_agent_forwarding
+
+    # Allow SSH port forwarding through the bastion (default false)
+    attr_accessor :allow_port_forwarding
+
+    # Record every keystroke exactly as entered in SSH session logs, including input typed at hidden prompts such as password prompts (default false)
+    attr_accessor :capture_keystrokes
+
+    # Include the target's terminal output in SSH session logs. When set to false, only executed commands are recorded (default true)
+    attr_accessor :capture_output
+
     attr_accessor :hide_session_recording
 
     attr_accessor :kexalgs
 
     attr_accessor :log_forwarding
 
+    # Additional RE2 regular expressions for redacting values from SSH session logs
+    attr_accessor :mask_patterns
+
+    # Redact values that match known secret formats in SSH session logs, replacing them with [masked] (default true)
+    attr_accessor :mask_secrets
+
+    # Recording settings fixed by a bastion's deployment configuration, shown read only. Ignored on update
+    attr_accessor :recording_locked
+
     attr_accessor :session_termination
 
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
+        :'allow_agent_forwarding' => :'allow_agent_forwarding',
+        :'allow_port_forwarding' => :'allow_port_forwarding',
+        :'capture_keystrokes' => :'capture_keystrokes',
+        :'capture_output' => :'capture_output',
         :'hide_session_recording' => :'hide_session_recording',
         :'kexalgs' => :'kexalgs',
         :'log_forwarding' => :'log_forwarding',
+        :'mask_patterns' => :'mask_patterns',
+        :'mask_secrets' => :'mask_secrets',
+        :'recording_locked' => :'recording_locked',
         :'session_termination' => :'session_termination'
       }
     end
@@ -41,9 +69,16 @@ module Akeyless
     # Attribute type mapping.
     def self.openapi_types
       {
+        :'allow_agent_forwarding' => :'Boolean',
+        :'allow_port_forwarding' => :'Boolean',
+        :'capture_keystrokes' => :'Boolean',
+        :'capture_output' => :'Boolean',
         :'hide_session_recording' => :'Boolean',
         :'kexalgs' => :'String',
         :'log_forwarding' => :'LogForwardingConfigPart',
+        :'mask_patterns' => :'Array<String>',
+        :'mask_secrets' => :'Boolean',
+        :'recording_locked' => :'Array<String>',
         :'session_termination' => :'SshBastionSessionTermination'
       }
     end
@@ -69,6 +104,22 @@ module Akeyless
         h[k.to_sym] = v
       }
 
+      if attributes.key?(:'allow_agent_forwarding')
+        self.allow_agent_forwarding = attributes[:'allow_agent_forwarding']
+      end
+
+      if attributes.key?(:'allow_port_forwarding')
+        self.allow_port_forwarding = attributes[:'allow_port_forwarding']
+      end
+
+      if attributes.key?(:'capture_keystrokes')
+        self.capture_keystrokes = attributes[:'capture_keystrokes']
+      end
+
+      if attributes.key?(:'capture_output')
+        self.capture_output = attributes[:'capture_output']
+      end
+
       if attributes.key?(:'hide_session_recording')
         self.hide_session_recording = attributes[:'hide_session_recording']
       end
@@ -79,6 +130,22 @@ module Akeyless
 
       if attributes.key?(:'log_forwarding')
         self.log_forwarding = attributes[:'log_forwarding']
+      end
+
+      if attributes.key?(:'mask_patterns')
+        if (value = attributes[:'mask_patterns']).is_a?(Array)
+          self.mask_patterns = value
+        end
+      end
+
+      if attributes.key?(:'mask_secrets')
+        self.mask_secrets = attributes[:'mask_secrets']
+      end
+
+      if attributes.key?(:'recording_locked')
+        if (value = attributes[:'recording_locked']).is_a?(Array)
+          self.recording_locked = value
+        end
       end
 
       if attributes.key?(:'session_termination')
@@ -106,9 +173,16 @@ module Akeyless
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
+          allow_agent_forwarding == o.allow_agent_forwarding &&
+          allow_port_forwarding == o.allow_port_forwarding &&
+          capture_keystrokes == o.capture_keystrokes &&
+          capture_output == o.capture_output &&
           hide_session_recording == o.hide_session_recording &&
           kexalgs == o.kexalgs &&
           log_forwarding == o.log_forwarding &&
+          mask_patterns == o.mask_patterns &&
+          mask_secrets == o.mask_secrets &&
+          recording_locked == o.recording_locked &&
           session_termination == o.session_termination
     end
 
@@ -121,7 +195,7 @@ module Akeyless
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [hide_session_recording, kexalgs, log_forwarding, session_termination].hash
+      [allow_agent_forwarding, allow_port_forwarding, capture_keystrokes, capture_output, hide_session_recording, kexalgs, log_forwarding, mask_patterns, mask_secrets, recording_locked, session_termination].hash
     end
 
     # Builds the object from hash

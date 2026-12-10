@@ -19,6 +19,9 @@ module Akeyless
     # Deprecated - use description
     attr_accessor :comment
 
+    # Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    attr_accessor :custom_field
+
     # Description of the object
     attr_accessor :description
 
@@ -59,6 +62,7 @@ module Akeyless
     def self.attribute_map
       {
         :'comment' => :'comment',
+        :'custom_field' => :'custom-field',
         :'description' => :'description',
         :'dockerhub_password' => :'dockerhub-password',
         :'dockerhub_username' => :'dockerhub-username',
@@ -83,6 +87,7 @@ module Akeyless
     def self.openapi_types
       {
         :'comment' => :'String',
+        :'custom_field' => :'Hash<String, String>',
         :'description' => :'String',
         :'dockerhub_password' => :'String',
         :'dockerhub_username' => :'String',
@@ -121,6 +126,12 @@ module Akeyless
 
       if attributes.key?(:'comment')
         self.comment = attributes[:'comment']
+      end
+
+      if attributes.key?(:'custom_field')
+        if (value = attributes[:'custom_field']).is_a?(Hash)
+          self.custom_field = value
+        end
       end
 
       if attributes.key?(:'description')
@@ -202,6 +213,7 @@ module Akeyless
       return true if self.equal?(o)
       self.class == o.class &&
           comment == o.comment &&
+          custom_field == o.custom_field &&
           description == o.description &&
           dockerhub_password == o.dockerhub_password &&
           dockerhub_username == o.dockerhub_username &&
@@ -225,7 +237,7 @@ module Akeyless
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [comment, description, dockerhub_password, dockerhub_username, json, key, lock_on_read, lock_ttl, max_versions, name, rotate_on_unlock, token, uid_token].hash
+      [comment, custom_field, description, dockerhub_password, dockerhub_username, json, key, lock_on_read, lock_ttl, max_versions, name, rotate_on_unlock, token, uid_token].hash
     end
 
     # Builds the object from hash

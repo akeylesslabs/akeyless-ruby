@@ -18,7 +18,7 @@ module Akeyless
     # for personal password manager
     attr_accessor :accessibility
 
-    # For Password Management use, additional fields
+    # Additional fields, for type 'password' or for a json/key-value format secret
     attr_accessor :custom_field
 
     # Secret format [text/json/key-value] (relevant only for type 'generic')

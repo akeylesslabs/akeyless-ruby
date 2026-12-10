@@ -25,6 +25,8 @@ module Akeyless
 
     attr_accessor :aws_user_name
 
+    attr_accessor :custom_fields
+
     attr_accessor :gw_cloud_identity_external_id_opt
 
     attr_accessor :use_gw_cloud_identity
@@ -37,6 +39,7 @@ module Akeyless
         :'aws_secret_access_key' => :'aws_secret_access_key',
         :'aws_session_token' => :'aws_session_token',
         :'aws_user_name' => :'aws_user_name',
+        :'custom_fields' => :'custom_fields',
         :'gw_cloud_identity_external_id_opt' => :'gw_cloud_identity_external_id_opt',
         :'use_gw_cloud_identity' => :'use_gw_cloud_identity'
       }
@@ -55,6 +58,7 @@ module Akeyless
         :'aws_secret_access_key' => :'String',
         :'aws_session_token' => :'String',
         :'aws_user_name' => :'String',
+        :'custom_fields' => :'Hash<String, String>',
         :'gw_cloud_identity_external_id_opt' => :'AWSGatewayCloudIdentityExternalIdOpt',
         :'use_gw_cloud_identity' => :'Boolean'
       }
@@ -101,6 +105,12 @@ module Akeyless
         self.aws_user_name = attributes[:'aws_user_name']
       end
 
+      if attributes.key?(:'custom_fields')
+        if (value = attributes[:'custom_fields']).is_a?(Hash)
+          self.custom_fields = value
+        end
+      end
+
       if attributes.key?(:'gw_cloud_identity_external_id_opt')
         self.gw_cloud_identity_external_id_opt = attributes[:'gw_cloud_identity_external_id_opt']
       end
@@ -135,6 +145,7 @@ module Akeyless
           aws_secret_access_key == o.aws_secret_access_key &&
           aws_session_token == o.aws_session_token &&
           aws_user_name == o.aws_user_name &&
+          custom_fields == o.custom_fields &&
           gw_cloud_identity_external_id_opt == o.gw_cloud_identity_external_id_opt &&
           use_gw_cloud_identity == o.use_gw_cloud_identity
     end
@@ -148,7 +159,7 @@ module Akeyless
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [aws_access_key_id, aws_region, aws_secret_access_key, aws_session_token, aws_user_name, gw_cloud_identity_external_id_opt, use_gw_cloud_identity].hash
+      [aws_access_key_id, aws_region, aws_secret_access_key, aws_session_token, aws_user_name, custom_fields, gw_cloud_identity_external_id_opt, use_gw_cloud_identity].hash
     end
 
     # Builds the object from hash

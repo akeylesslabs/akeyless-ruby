@@ -5,6 +5,7 @@
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **comment** | **String** | Deprecated - use description | [optional] |
+| **custom_field** | **Hash&lt;String, String&gt;** | Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1&#x3D;value1 -c fieldName2&#x3D;value2 | [optional] |
 | **description** | **String** | Description of the object | [optional] |
 | **dockerhub_password** | **String** | Password for docker repository | [optional] |
 | **dockerhub_username** | **String** | Username for docker repository | [optional] |
@@ -28,6 +29,7 @@ require 'akeyless'
 
 instance = Akeyless::UpdateDockerhubTarget.new(
   comment: null,
+  custom_field: null,
   description: null,
   dockerhub_password: null,
   dockerhub_username: null,

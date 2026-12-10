@@ -16,6 +16,8 @@ require 'time'
 module Akeyless
   # LdapTargetDetails
   class LdapTargetDetails
+    attr_accessor :custom_fields
+
     attr_accessor :implementation_type
 
     attr_accessor :ldap_audience
@@ -35,6 +37,7 @@ module Akeyless
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
+        :'custom_fields' => :'custom_fields',
         :'implementation_type' => :'implementation_type',
         :'ldap_audience' => :'ldap_audience',
         :'ldap_bind_dn' => :'ldap_bind_dn',
@@ -54,6 +57,7 @@ module Akeyless
     # Attribute type mapping.
     def self.openapi_types
       {
+        :'custom_fields' => :'Hash<String, String>',
         :'implementation_type' => :'String',
         :'ldap_audience' => :'String',
         :'ldap_bind_dn' => :'String',
@@ -85,6 +89,12 @@ module Akeyless
         end
         h[k.to_sym] = v
       }
+
+      if attributes.key?(:'custom_fields')
+        if (value = attributes[:'custom_fields']).is_a?(Hash)
+          self.custom_fields = value
+        end
+      end
 
       if attributes.key?(:'implementation_type')
         self.implementation_type = attributes[:'implementation_type']
@@ -139,6 +149,7 @@ module Akeyless
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
+          custom_fields == o.custom_fields &&
           implementation_type == o.implementation_type &&
           ldap_audience == o.ldap_audience &&
           ldap_bind_dn == o.ldap_bind_dn &&
@@ -158,7 +169,7 @@ module Akeyless
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [implementation_type, ldap_audience, ldap_bind_dn, ldap_bind_password, ldap_certificate, ldap_token_expiration, ldap_url, ldap_username].hash
+      [custom_fields, implementation_type, ldap_audience, ldap_bind_dn, ldap_bind_password, ldap_certificate, ldap_token_expiration, ldap_url, ldap_username].hash
     end
 
     # Builds the object from hash

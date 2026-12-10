@@ -7,7 +7,9 @@ Gemfile
 README.md
 Rakefile
 akeyless.gemspec
+docs/AIConnectorOutput.md
 docs/APIKeyAccessRules.md
+docs/ARAAllowedHosts.md
 docs/AWSGatewayCloudIdentityExternalIdOpt.md
 docs/AWSIAMAccessRules.md
 docs/AWSPayload.md
@@ -33,6 +35,9 @@ docs/AdminsConfigPart.md
 docs/AerospikeTargetDetails.md
 docs/AgenticRule.md
 docs/AgenticRules.md
+docs/AiConnectorAdd.md
+docs/AiConnectorList.md
+docs/AiConnectorRemove.md
 docs/AiInsightsConfigPart.md
 docs/AiInsightsSetting.md
 docs/AiModelEntry.md
@@ -666,6 +671,7 @@ docs/GenerateCsr.md
 docs/GenerateCsrOutput.md
 docs/GenerateIntermediateCA.md
 docs/GenerateIntermediateCAOutput.md
+docs/GenericACMETargetDetails.md
 docs/GetAccountSettings.md
 docs/GetAccountSettingsCommandOutput.md
 docs/GetAnalyticsData.md
@@ -867,6 +873,7 @@ docs/OktaTargetDetails.md
 docs/OnePasswordMigration.md
 docs/OnePasswordPayload.md
 docs/OpenAITargetDetails.md
+docs/OracleStandbyDetails.md
 docs/PKICertificateIssueDetails.md
 docs/PasswordBreachInfo.md
 docs/PasswordExpirationInfo.md
@@ -1066,6 +1073,7 @@ docs/TargetCreateEks.md
 docs/TargetCreateF5BigIp.md
 docs/TargetCreateGcp.md
 docs/TargetCreateGemini.md
+docs/TargetCreateGenericACME.md
 docs/TargetCreateGithub.md
 docs/TargetCreateGitlab.md
 docs/TargetCreateGke.md
@@ -1119,6 +1127,7 @@ docs/TargetUpdateEks.md
 docs/TargetUpdateF5BigIp.md
 docs/TargetUpdateGcp.md
 docs/TargetUpdateGemini.md
+docs/TargetUpdateGenericACME.md
 docs/TargetUpdateGithub.md
 docs/TargetUpdateGitlab.md
 docs/TargetUpdateGke.md
@@ -1338,6 +1347,10 @@ lib/akeyless/models/admins_config_part.rb
 lib/akeyless/models/aerospike_target_details.rb
 lib/akeyless/models/agentic_rule.rb
 lib/akeyless/models/agentic_rules.rb
+lib/akeyless/models/ai_connector_add.rb
+lib/akeyless/models/ai_connector_list.rb
+lib/akeyless/models/ai_connector_output.rb
+lib/akeyless/models/ai_connector_remove.rb
 lib/akeyless/models/ai_insights_config_part.rb
 lib/akeyless/models/ai_insights_setting.rb
 lib/akeyless/models/ai_model_entry.rb
@@ -1354,6 +1367,7 @@ lib/akeyless/models/allowed_client_type.rb
 lib/akeyless/models/allowed_ip_settings.rb
 lib/akeyless/models/anthropic_target_details.rb
 lib/akeyless/models/api_key_access_rules.rb
+lib/akeyless/models/ara_allowed_hosts.rb
 lib/akeyless/models/artifactory_target_details.rb
 lib/akeyless/models/assoc_role_auth_method.rb
 lib/akeyless/models/assoc_target_item.rb
@@ -1976,6 +1990,7 @@ lib/akeyless/models/generate_csr.rb
 lib/akeyless/models/generate_csr_output.rb
 lib/akeyless/models/generate_intermediate_ca.rb
 lib/akeyless/models/generate_intermediate_ca_output.rb
+lib/akeyless/models/generic_acme_target_details.rb
 lib/akeyless/models/get_account_settings.rb
 lib/akeyless/models/get_account_settings_command_output.rb
 lib/akeyless/models/get_analytics_data.rb
@@ -2178,6 +2193,7 @@ lib/akeyless/models/okta_target_details.rb
 lib/akeyless/models/one_password_migration.rb
 lib/akeyless/models/one_password_payload.rb
 lib/akeyless/models/open_ai_target_details.rb
+lib/akeyless/models/oracle_standby_details.rb
 lib/akeyless/models/password_breach_info.rb
 lib/akeyless/models/password_expiration_info.rb
 lib/akeyless/models/password_policy_info.rb
@@ -2377,6 +2393,7 @@ lib/akeyless/models/target_create_eks.rb
 lib/akeyless/models/target_create_f5_big_ip.rb
 lib/akeyless/models/target_create_gcp.rb
 lib/akeyless/models/target_create_gemini.rb
+lib/akeyless/models/target_create_generic_acme.rb
 lib/akeyless/models/target_create_github.rb
 lib/akeyless/models/target_create_gitlab.rb
 lib/akeyless/models/target_create_gke.rb
@@ -2430,6 +2447,7 @@ lib/akeyless/models/target_update_eks.rb
 lib/akeyless/models/target_update_f5_big_ip.rb
 lib/akeyless/models/target_update_gcp.rb
 lib/akeyless/models/target_update_gemini.rb
+lib/akeyless/models/target_update_generic_acme.rb
 lib/akeyless/models/target_update_github.rb
 lib/akeyless/models/target_update_gitlab.rb
 lib/akeyless/models/target_update_gke.rb
@@ -2623,4 +2641,13 @@ lib/akeyless/models/windows_service_attributes.rb
 lib/akeyless/models/windows_target_details.rb
 lib/akeyless/models/zero_ssl_target_details.rb
 lib/akeyless/version.rb
+spec/models/ai_connector_add_spec.rb
+spec/models/ai_connector_list_spec.rb
+spec/models/ai_connector_output_spec.rb
+spec/models/ai_connector_remove_spec.rb
+spec/models/ara_allowed_hosts_spec.rb
+spec/models/generic_acme_target_details_spec.rb
+spec/models/oracle_standby_details_spec.rb
+spec/models/target_create_generic_acme_spec.rb
+spec/models/target_update_generic_acme_spec.rb
 spec/spec_helper.rb

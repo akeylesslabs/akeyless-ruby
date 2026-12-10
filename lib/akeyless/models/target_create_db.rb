@@ -101,8 +101,21 @@ module Akeyless
     # Target name
     attr_accessor :name
 
+    # Connection timeout per host in seconds, 1-60 (default 3). Requires --oracle-standby-host.
+    attr_accessor :oracle_failover_timeout
+
     # Oracle db service name
     attr_accessor :oracle_service_name
+
+    # Standby DB host. Setting it turns on Primary + Standby mode. On update, the standby flags replace the stored standby.
+    attr_accessor :oracle_standby_host
+
+    attr_accessor :oracle_standby_port
+
+    # Remove the standby and return the target to Single Host mode (update only).
+    attr_accessor :oracle_standby_remove
+
+    attr_accessor :oracle_standby_service
 
     # Oracle Wallet login type (password/mtls)
     attr_accessor :oracle_wallet_login_type
@@ -181,7 +194,12 @@ module Akeyless
         :'mongodb_default_auth_db' => :'mongodb-default-auth-db',
         :'mongodb_uri_options' => :'mongodb-uri-options',
         :'name' => :'name',
+        :'oracle_failover_timeout' => :'oracle-failover-timeout',
         :'oracle_service_name' => :'oracle-service-name',
+        :'oracle_standby_host' => :'oracle-standby-host',
+        :'oracle_standby_port' => :'oracle-standby-port',
+        :'oracle_standby_remove' => :'oracle-standby-remove',
+        :'oracle_standby_service' => :'oracle-standby-service',
         :'oracle_wallet_login_type' => :'oracle-wallet-login-type',
         :'oracle_wallet_p12_file_data' => :'oracle-wallet-p12-file-data',
         :'oracle_wallet_sso_file_data' => :'oracle-wallet-sso-file-data',
@@ -239,7 +257,12 @@ module Akeyless
         :'mongodb_default_auth_db' => :'String',
         :'mongodb_uri_options' => :'String',
         :'name' => :'String',
+        :'oracle_failover_timeout' => :'Integer',
         :'oracle_service_name' => :'String',
+        :'oracle_standby_host' => :'String',
+        :'oracle_standby_port' => :'String',
+        :'oracle_standby_remove' => :'Boolean',
+        :'oracle_standby_service' => :'String',
         :'oracle_wallet_login_type' => :'String',
         :'oracle_wallet_p12_file_data' => :'String',
         :'oracle_wallet_sso_file_data' => :'String',
@@ -408,8 +431,32 @@ module Akeyless
         self.name = nil
       end
 
+      if attributes.key?(:'oracle_failover_timeout')
+        self.oracle_failover_timeout = attributes[:'oracle_failover_timeout']
+      end
+
       if attributes.key?(:'oracle_service_name')
         self.oracle_service_name = attributes[:'oracle_service_name']
+      end
+
+      if attributes.key?(:'oracle_standby_host')
+        self.oracle_standby_host = attributes[:'oracle_standby_host']
+      end
+
+      if attributes.key?(:'oracle_standby_port')
+        self.oracle_standby_port = attributes[:'oracle_standby_port']
+      else
+        self.oracle_standby_port = 'the primary port). Requires --oracle-standby-host.'
+      end
+
+      if attributes.key?(:'oracle_standby_remove')
+        self.oracle_standby_remove = attributes[:'oracle_standby_remove']
+      end
+
+      if attributes.key?(:'oracle_standby_service')
+        self.oracle_standby_service = attributes[:'oracle_standby_service']
+      else
+        self.oracle_standby_service = '--oracle-service-name). Requires --oracle-standby-host.'
       end
 
       if attributes.key?(:'oracle_wallet_login_type')
@@ -544,7 +591,12 @@ module Akeyless
           mongodb_default_auth_db == o.mongodb_default_auth_db &&
           mongodb_uri_options == o.mongodb_uri_options &&
           name == o.name &&
+          oracle_failover_timeout == o.oracle_failover_timeout &&
           oracle_service_name == o.oracle_service_name &&
+          oracle_standby_host == o.oracle_standby_host &&
+          oracle_standby_port == o.oracle_standby_port &&
+          oracle_standby_remove == o.oracle_standby_remove &&
+          oracle_standby_service == o.oracle_standby_service &&
           oracle_wallet_login_type == o.oracle_wallet_login_type &&
           oracle_wallet_p12_file_data == o.oracle_wallet_p12_file_data &&
           oracle_wallet_sso_file_data == o.oracle_wallet_sso_file_data &&
@@ -572,7 +624,7 @@ module Akeyless
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [azure_client_id, azure_client_secret, azure_tenant_id, client_certificate, client_key_passphrase, client_private_key, cloud_service_provider, cluster_mode, comment, connection_type, db_name, db_server_certificates, db_server_name, db_type, delete_protection, description, enable_mtls, host, json, key, lock_on_read, lock_ttl, max_versions, mongodb_atlas, mongodb_atlas_api_private_key, mongodb_atlas_api_public_key, mongodb_atlas_project_id, mongodb_default_auth_db, mongodb_uri_options, name, oracle_service_name, oracle_wallet_login_type, oracle_wallet_p12_file_data, oracle_wallet_sso_file_data, parent_target_name, port, pwd, rotate_on_unlock, skip_server_name_validation, snowflake_account, snowflake_api_private_key, snowflake_api_private_key_password, ssl, ssl_certificate, token, uid_token, user_name].hash
+      [azure_client_id, azure_client_secret, azure_tenant_id, client_certificate, client_key_passphrase, client_private_key, cloud_service_provider, cluster_mode, comment, connection_type, db_name, db_server_certificates, db_server_name, db_type, delete_protection, description, enable_mtls, host, json, key, lock_on_read, lock_ttl, max_versions, mongodb_atlas, mongodb_atlas_api_private_key, mongodb_atlas_api_public_key, mongodb_atlas_project_id, mongodb_default_auth_db, mongodb_uri_options, name, oracle_failover_timeout, oracle_service_name, oracle_standby_host, oracle_standby_port, oracle_standby_remove, oracle_standby_service, oracle_wallet_login_type, oracle_wallet_p12_file_data, oracle_wallet_sso_file_data, parent_target_name, port, pwd, rotate_on_unlock, skip_server_name_validation, snowflake_account, snowflake_api_private_key, snowflake_api_private_key_password, ssl, ssl_certificate, token, uid_token, user_name].hash
     end
 
     # Builds the object from hash

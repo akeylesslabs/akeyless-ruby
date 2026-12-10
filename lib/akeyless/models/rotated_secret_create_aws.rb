@@ -21,7 +21,7 @@ module Akeyless
     # API key to rotate (relevant only for rotator-type=api-key)
     attr_accessor :api_key
 
-    # Enable or disable Agentic Runtime Authority rule enforcement for this item. When false, user-defined input/output rules are stored but not enforced; the base security validation still runs.  AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes its wire value (see akl.OptionalBool) so an explicit false survives the curl-proxy relay instead of being dropped like a default-false bool flag.
+    # Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
     attr_accessor :ara_enabled
 
     # The credentials to connect with use-user-creds/use-target-creds
@@ -32,16 +32,19 @@ module Akeyless
     # Aws Region
     attr_accessor :aws_region
 
+    # Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    attr_accessor :custom_field
+
     # Protection from accidental deletion of this object [true/false]
     attr_accessor :delete_protection
 
     # Description of the object
     attr_accessor :description
 
-    # EnableAra is the documented spelling of AraEnabled. Both set the same field; --ara-enabled shipped first and stays as an undocumented alias so existing scripts and the Terraform provider keep working.
+    # Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
     attr_accessor :enable_agentic_runtime_authority
 
-    # Turns on AI Quorum checks for this item.
+    # Deprecated, use update-item. Turns on AI Quorum checks for this item.
     attr_accessor :enable_ai_quorum
 
     # Enable graceful rotation (keep both versions temporarily). When enabled, a new secret version is created while the previous version is kept for the grace period, so both versions exist for a limited time. [true/false]
@@ -56,7 +59,7 @@ module Akeyless
     # When to create the new version relative to the rotation date [after/before]
     attr_accessor :grace_rotation_timing
 
-    # Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    # Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
     attr_accessor :input_rule
 
     # Additional custom fields to associate with the item
@@ -82,13 +85,13 @@ module Akeyless
     # Rotated secret name
     attr_accessor :name
 
-    # Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    # Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     attr_accessor :output_rule
 
     # The length of the password to be generated
     attr_accessor :password_length
 
-    # StringOrBool accepts JSON strings, booleans, and numbers for backward compatibility with older SDK versions that send boolean values for rotate-after-disconnect.
+    # Rotate after SRA session ends [false/true/0 (immediate) or minutes to delay]
     attr_accessor :rotate_after_disconnect
 
     # Rotate this secret after it is unlocked
@@ -154,6 +157,7 @@ module Akeyless
         :'authentication_credentials' => :'authentication-credentials',
         :'auto_rotate' => :'auto-rotate',
         :'aws_region' => :'aws-region',
+        :'custom_field' => :'custom-field',
         :'delete_protection' => :'delete_protection',
         :'description' => :'description',
         :'enable_agentic_runtime_authority' => :'enable-agentic-runtime-authority',
@@ -210,6 +214,7 @@ module Akeyless
         :'authentication_credentials' => :'String',
         :'auto_rotate' => :'String',
         :'aws_region' => :'String',
+        :'custom_field' => :'Hash<String, String>',
         :'delete_protection' => :'String',
         :'description' => :'String',
         :'enable_agentic_runtime_authority' => :'Boolean',
@@ -299,6 +304,12 @@ module Akeyless
         self.aws_region = attributes[:'aws_region']
       else
         self.aws_region = 'us-east-2'
+      end
+
+      if attributes.key?(:'custom_field')
+        if (value = attributes[:'custom_field']).is_a?(Hash)
+          self.custom_field = value
+        end
       end
 
       if attributes.key?(:'delete_protection')
@@ -517,6 +528,7 @@ module Akeyless
           authentication_credentials == o.authentication_credentials &&
           auto_rotate == o.auto_rotate &&
           aws_region == o.aws_region &&
+          custom_field == o.custom_field &&
           delete_protection == o.delete_protection &&
           description == o.description &&
           enable_agentic_runtime_authority == o.enable_agentic_runtime_authority &&
@@ -567,7 +579,7 @@ module Akeyless
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [api_id, api_key, ara_enabled, authentication_credentials, auto_rotate, aws_region, delete_protection, description, enable_agentic_runtime_authority, enable_ai_quorum, grace_rotation, grace_rotation_hour, grace_rotation_interval, grace_rotation_timing, input_rule, item_custom_fields, json, key, lock_during_sra_session, lock_on_read, lock_ttl, max_versions, name, output_rule, password_length, rotate_after_disconnect, rotate_on_unlock, rotation_event_in, rotation_hour, rotation_interval, rotator_type, secure_access_aws_account_id, secure_access_aws_native_cli, secure_access_bastion_issuer, secure_access_certificate_issuer, secure_access_enable, skip_dry_run, tags, target_name, token, uid_token, use_capital_letters, use_lower_letters, use_numbers, use_special_characters].hash
+      [api_id, api_key, ara_enabled, authentication_credentials, auto_rotate, aws_region, custom_field, delete_protection, description, enable_agentic_runtime_authority, enable_ai_quorum, grace_rotation, grace_rotation_hour, grace_rotation_interval, grace_rotation_timing, input_rule, item_custom_fields, json, key, lock_during_sra_session, lock_on_read, lock_ttl, max_versions, name, output_rule, password_length, rotate_after_disconnect, rotate_on_unlock, rotation_event_in, rotation_hour, rotation_interval, rotator_type, secure_access_aws_account_id, secure_access_aws_native_cli, secure_access_bastion_issuer, secure_access_certificate_issuer, secure_access_enable, skip_dry_run, tags, target_name, token, uid_token, use_capital_letters, use_lower_letters, use_numbers, use_special_characters].hash
     end
 
     # Builds the object from hash

@@ -9,6 +9,7 @@
 | **access_request_status** | **String** |  | [optional] |
 | **auto_rotate** | **Boolean** |  | [optional] |
 | **bastion_details** | [**BastionsList**](BastionsList.md) |  | [optional] |
+| **cert_issuer_scep_ra_key_name** | **String** |  | [optional] |
 | **cert_issuer_signer_key_name** | **String** |  | [optional] |
 | **certificate_issue_details** | [**CertificateIssueInfo**](CertificateIssueInfo.md) |  | [optional] |
 | **certificates** | **String** |  | [optional] |
@@ -46,6 +47,7 @@
 | **protection_key_type** | **String** |  | [optional] |
 | **public_value** | **String** |  | [optional] |
 | **rotation_interval** | **Integer** |  | [optional] |
+| **rotator_target_with_customer_fragment** | **Boolean** | For rotated secrets with rotator type target: whether the protection key of the associated target&#39;s current version, which protects the rotated credentials, is backed by a customer fragment. Older target versions keep the key they were saved with. The key name is not returned on purpose: a caller of describe-item may not be allowed to describe the target or its key | [optional] |
 | **shared_by** | [**RuleAssigner**](RuleAssigner.md) |  | [optional] |
 | **target_versions** | [**Array&lt;TargetItemVersion&gt;**](TargetItemVersion.md) |  | [optional] |
 | **usc_sync_associated_items** | [**Array&lt;ItemUSCSyncAssociation&gt;**](ItemUSCSyncAssociation.md) | for USC item, hold rotated-secrets that are associated to him for rotated-secret, holds the associated USCs | [optional] |
@@ -62,6 +64,7 @@ instance = Akeyless::Item.new(
   access_request_status: null,
   auto_rotate: null,
   bastion_details: null,
+  cert_issuer_scep_ra_key_name: null,
   cert_issuer_signer_key_name: null,
   certificate_issue_details: null,
   certificates: null,
@@ -99,6 +102,7 @@ instance = Akeyless::Item.new(
   protection_key_type: null,
   public_value: null,
   rotation_interval: null,
+  rotator_target_with_customer_fragment: null,
   shared_by: null,
   target_versions: null,
   usc_sync_associated_items: null,

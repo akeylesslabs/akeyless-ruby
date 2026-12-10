@@ -7,6 +7,7 @@
 | **ca** | **Array&lt;Integer&gt;** |  | [optional] |
 | **client_cert** | **Array&lt;Integer&gt;** |  | [optional] |
 | **client_key** | **Array&lt;Integer&gt;** |  | [optional] |
+| **k8s_target_id** | **Integer** |  | [optional] |
 | **namespace** | **String** |  | [optional] |
 | **password** | **String** |  | [optional] |
 | **server** | **String** |  | [optional] |
@@ -23,6 +24,7 @@ instance = Akeyless::K8SPayload.new(
   ca: null,
   client_cert: null,
   client_key: null,
+  k8s_target_id: null,
   namespace: null,
   password: null,
   server: null,

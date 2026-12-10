@@ -16,6 +16,8 @@ require 'time'
 module Akeyless
   # HashiVaultTargetDetails
   class HashiVaultTargetDetails
+    attr_accessor :custom_fields
+
     attr_accessor :vault_namespaces
 
     attr_accessor :vault_token
@@ -25,6 +27,7 @@ module Akeyless
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
+        :'custom_fields' => :'custom_fields',
         :'vault_namespaces' => :'vault_namespaces',
         :'vault_token' => :'vault_token',
         :'vault_url' => :'vault_url'
@@ -39,6 +42,7 @@ module Akeyless
     # Attribute type mapping.
     def self.openapi_types
       {
+        :'custom_fields' => :'Hash<String, String>',
         :'vault_namespaces' => :'String',
         :'vault_token' => :'String',
         :'vault_url' => :'String'
@@ -65,6 +69,12 @@ module Akeyless
         end
         h[k.to_sym] = v
       }
+
+      if attributes.key?(:'custom_fields')
+        if (value = attributes[:'custom_fields']).is_a?(Hash)
+          self.custom_fields = value
+        end
+      end
 
       if attributes.key?(:'vault_namespaces')
         self.vault_namespaces = attributes[:'vault_namespaces']
@@ -99,6 +109,7 @@ module Akeyless
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
+          custom_fields == o.custom_fields &&
           vault_namespaces == o.vault_namespaces &&
           vault_token == o.vault_token &&
           vault_url == o.vault_url
@@ -113,7 +124,7 @@ module Akeyless
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [vault_namespaces, vault_token, vault_url].hash
+      [custom_fields, vault_namespaces, vault_token, vault_url].hash
     end
 
     # Builds the object from hash

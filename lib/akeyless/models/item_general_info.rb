@@ -17,6 +17,8 @@ module Akeyless
   class ItemGeneralInfo
     attr_accessor :agentic_rules
 
+    attr_accessor :ai_connector
+
     attr_accessor :cert_issue_details
 
     attr_accessor :certificate_chain_info
@@ -65,6 +67,7 @@ module Akeyless
     def self.attribute_map
       {
         :'agentic_rules' => :'agentic_rules',
+        :'ai_connector' => :'ai_connector',
         :'cert_issue_details' => :'cert_issue_details',
         :'certificate_chain_info' => :'certificate_chain_info',
         :'certificate_format' => :'certificate_format',
@@ -99,6 +102,7 @@ module Akeyless
     def self.openapi_types
       {
         :'agentic_rules' => :'AgenticRules',
+        :'ai_connector' => :'Boolean',
         :'cert_issue_details' => :'CertificateIssueInfo',
         :'certificate_chain_info' => :'CertificateChainInfo',
         :'certificate_format' => :'String',
@@ -147,6 +151,10 @@ module Akeyless
 
       if attributes.key?(:'agentic_rules')
         self.agentic_rules = attributes[:'agentic_rules']
+      end
+
+      if attributes.key?(:'ai_connector')
+        self.ai_connector = attributes[:'ai_connector']
       end
 
       if attributes.key?(:'cert_issue_details')
@@ -263,6 +271,7 @@ module Akeyless
       return true if self.equal?(o)
       self.class == o.class &&
           agentic_rules == o.agentic_rules &&
+          ai_connector == o.ai_connector &&
           cert_issue_details == o.cert_issue_details &&
           certificate_chain_info == o.certificate_chain_info &&
           certificate_format == o.certificate_format &&
@@ -296,7 +305,7 @@ module Akeyless
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [agentic_rules, cert_issue_details, certificate_chain_info, certificate_format, certificates_template_info, classic_key_details, cluster_gw_url, display_metadata, dynamic_secret_producer_details, expiration_events, importer_info, issuer_overview_info, lock_on_read, lock_ttl, next_rotation_events, oidc_client_info, password_policy, pending_rotate_on_unlock, rotate_on_unlock, rotated_secret_details, secure_remote_access_details, static_secret_info, tokenizer_info].hash
+      [agentic_rules, ai_connector, cert_issue_details, certificate_chain_info, certificate_format, certificates_template_info, classic_key_details, cluster_gw_url, display_metadata, dynamic_secret_producer_details, expiration_events, importer_info, issuer_overview_info, lock_on_read, lock_ttl, next_rotation_events, oidc_client_info, password_policy, pending_rotate_on_unlock, rotate_on_unlock, rotated_secret_details, secure_remote_access_details, static_secret_info, tokenizer_info].hash
     end
 
     # Builds the object from hash

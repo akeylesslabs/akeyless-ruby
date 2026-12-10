@@ -33,6 +33,8 @@ module Akeyless
 
     attr_accessor :connection_type
 
+    attr_accessor :custom_fields
+
     attr_accessor :expiration_date
 
     attr_accessor :grace_rotated_secret_key
@@ -51,6 +53,7 @@ module Akeyless
         :'azure_tenant_id' => :'azure_tenant_id',
         :'azure_username' => :'azure_username',
         :'connection_type' => :'connection_type',
+        :'custom_fields' => :'custom_fields',
         :'expiration_date' => :'expiration_date',
         :'grace_rotated_secret_key' => :'grace_rotated_secret_key',
         :'use_gw_cloud_identity' => :'use_gw_cloud_identity'
@@ -74,6 +77,7 @@ module Akeyless
         :'azure_tenant_id' => :'String',
         :'azure_username' => :'String',
         :'connection_type' => :'String',
+        :'custom_fields' => :'Hash<String, String>',
         :'expiration_date' => :'Time',
         :'grace_rotated_secret_key' => :'String',
         :'use_gw_cloud_identity' => :'Boolean'
@@ -137,6 +141,12 @@ module Akeyless
         self.connection_type = attributes[:'connection_type']
       end
 
+      if attributes.key?(:'custom_fields')
+        if (value = attributes[:'custom_fields']).is_a?(Hash)
+          self.custom_fields = value
+        end
+      end
+
       if attributes.key?(:'expiration_date')
         self.expiration_date = attributes[:'expiration_date']
       end
@@ -179,6 +189,7 @@ module Akeyless
           azure_tenant_id == o.azure_tenant_id &&
           azure_username == o.azure_username &&
           connection_type == o.connection_type &&
+          custom_fields == o.custom_fields &&
           expiration_date == o.expiration_date &&
           grace_rotated_secret_key == o.grace_rotated_secret_key &&
           use_gw_cloud_identity == o.use_gw_cloud_identity
@@ -193,7 +204,7 @@ module Akeyless
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [azure_client_id, azure_client_secret, azure_cloud, azure_resource_group_name, azure_resource_name, azure_subscription_id, azure_tenant_id, azure_username, connection_type, expiration_date, grace_rotated_secret_key, use_gw_cloud_identity].hash
+      [azure_client_id, azure_client_secret, azure_cloud, azure_resource_group_name, azure_resource_name, azure_subscription_id, azure_tenant_id, azure_username, connection_type, custom_fields, expiration_date, grace_rotated_secret_key, use_gw_cloud_identity].hash
     end
 
     # Builds the object from hash

@@ -6,6 +6,7 @@
 | ---- | ---- | ----------- | ----- |
 | **anthropic_url** | **String** | Base URL of the Anthropic API | [optional][default to &#39;https://api.anthropic.com&#39;] |
 | **api_key** | **String** | API key for Anthropic | [optional] |
+| **compliance_key** | **String** | Optional Compliance key for ISI scanning, next to the API key or the Gateway cloud identity | [optional] |
 | **delete_protection** | **String** | Protection from accidental deletion of this object [true/false] | [optional] |
 | **description** | **String** | Description of the object | [optional][default to &#39;default_comment&#39;] |
 | **json** | **Boolean** | Set output format to JSON | [optional][default to false] |
@@ -23,7 +24,7 @@
 | **use_gw_cloud_identity** | **Boolean** | Use the Gateway&#39;s cloud identity (Anthropic Workload Identity Federation) instead of an API key | [optional] |
 | **wif_azure_audience** | **String** | Identifier URI (api://&lt;app-id&gt;) of the Entra app registration for the Claude API audience, required with the azure source | [optional] |
 | **wif_federation_rule_id** | **String** | Federation rule ID (fdrl_...), required with use-gw-cloud-identity | [optional] |
-| **wif_identity_token_source** | **String** | Where the Gateway reads its identity token: file (default), gcp, aws or azure | [optional] |
+| **wif_identity_token_source** | **String** | Where the Gateway reads its identity token: file (default), kubernetes, gcp, aws or azure | [optional] |
 | **wif_organization_id** | **String** | Anthropic organization ID (UUID), required with use-gw-cloud-identity | [optional] |
 | **wif_service_account_id** | **String** | Claude service account ID (svac_...), required with use-gw-cloud-identity | [optional] |
 | **wif_workspace_id** | **String** | Workspace ID (wrkspc_...), needed only when the federation rule covers more than one workspace | [optional] |
@@ -36,6 +37,7 @@ require 'akeyless'
 instance = Akeyless::TargetUpdateAnthropic.new(
   anthropic_url: null,
   api_key: null,
+  compliance_key: null,
   delete_protection: null,
   description: null,
   json: null,

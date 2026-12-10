@@ -5,6 +5,7 @@
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **name** | **String** |  | [optional] |
+| **ra_key_name** | **String** |  | [optional] |
 
 ## Example
 
@@ -12,7 +13,8 @@
 require 'akeyless'
 
 instance = Akeyless::CreatePKICertIssuerOutput.new(
-  name: null
+  name: null,
+  ra_key_name: null
 )
 ```
 

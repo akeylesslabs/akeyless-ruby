@@ -6,6 +6,7 @@
 | ---- | ---- | ----------- | ----- |
 | **certificate** | **String** | SSL CA certificate in base64 encoding generated from a trusted Certificate Authority (CA) | [optional] |
 | **connection_type** | **String** | Type of connection to Windows Server [credentials/parent-target] | [optional][default to &#39;credentials&#39;] |
+| **custom_field** | **Hash&lt;String, String&gt;** | Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1&#x3D;value1 -c fieldName2&#x3D;value2 | [optional] |
 | **delete_protection** | **String** | Protection from accidental deletion of this object [true/false] | [optional] |
 | **description** | **String** | Description of the object | [optional] |
 | **domain** | **String** | User domain name | [optional] |
@@ -35,6 +36,7 @@ require 'akeyless'
 instance = Akeyless::TargetUpdateWindows.new(
   certificate: null,
   connection_type: null,
+  custom_field: null,
   delete_protection: null,
   description: null,
   domain: null,

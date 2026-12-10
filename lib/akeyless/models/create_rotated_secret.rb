@@ -84,7 +84,7 @@ module Akeyless
     # The length of the password to be generated
     attr_accessor :password_length
 
-    # StringOrBool accepts JSON strings, booleans, and numbers for backward compatibility with older SDK versions that send boolean values for rotate-after-disconnect.
+    # Rotate after SRA session ends [false/true/0 (immediate) or minutes to delay]
     attr_accessor :rotate_after_disconnect
 
     # Rotate this secret after it is unlocked

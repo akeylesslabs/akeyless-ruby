@@ -21,7 +21,7 @@ module Akeyless
     # AliCloud RAM user AccessKey ID to rotate (relevant only for rotator-type=access-key). On create with authentication-credentials=use-target-creds it may be empty, then Akeyless creates the AccessKey on the RAM user of the target and manages it
     attr_accessor :access_key_id
 
-    # Enable or disable Agentic Runtime Authority rule enforcement for this item. When false, user-defined input/output rules are stored but not enforced; the base security validation still runs.  AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes its wire value (see akl.OptionalBool) so an explicit false survives the curl-proxy relay instead of being dropped like a default-false bool flag.
+    # Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
     attr_accessor :ara_enabled
 
     # The credentials to connect with use-user-creds/use-target-creds
@@ -29,16 +29,19 @@ module Akeyless
 
     attr_accessor :auto_rotate
 
+    # Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    attr_accessor :custom_field
+
     # Protection from accidental deletion of this object [true/false]
     attr_accessor :delete_protection
 
     # Description of the object
     attr_accessor :description
 
-    # EnableAra is the documented spelling of AraEnabled. Both set the same field; --ara-enabled shipped first and stays as an undocumented alias so existing scripts and the Terraform provider keep working.
+    # Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
     attr_accessor :enable_agentic_runtime_authority
 
-    # Turns on AI Quorum checks for this item.
+    # Deprecated, use update-item. Turns on AI Quorum checks for this item.
     attr_accessor :enable_ai_quorum
 
     # Enable graceful rotation (keep both versions temporarily). When enabled, a new secret version is created while the previous version is kept for the grace period, so both versions exist for a limited time. [true/false]
@@ -53,7 +56,7 @@ module Akeyless
     # When to create the new version relative to the rotation date [after/before]
     attr_accessor :grace_rotation_timing
 
-    # Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    # Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
     attr_accessor :input_rule
 
     # Additional custom fields to associate with the item
@@ -76,7 +79,7 @@ module Akeyless
     # Rotated secret name
     attr_accessor :name
 
-    # Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    # Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     attr_accessor :output_rule
 
     # The length of the password to be generated
@@ -129,6 +132,7 @@ module Akeyless
         :'ara_enabled' => :'ara-enabled',
         :'authentication_credentials' => :'authentication-credentials',
         :'auto_rotate' => :'auto-rotate',
+        :'custom_field' => :'custom-field',
         :'delete_protection' => :'delete_protection',
         :'description' => :'description',
         :'enable_agentic_runtime_authority' => :'enable-agentic-runtime-authority',
@@ -177,6 +181,7 @@ module Akeyless
         :'ara_enabled' => :'Boolean',
         :'authentication_credentials' => :'String',
         :'auto_rotate' => :'String',
+        :'custom_field' => :'Hash<String, String>',
         :'delete_protection' => :'String',
         :'description' => :'String',
         :'enable_agentic_runtime_authority' => :'Boolean',
@@ -253,6 +258,12 @@ module Akeyless
 
       if attributes.key?(:'auto_rotate')
         self.auto_rotate = attributes[:'auto_rotate']
+      end
+
+      if attributes.key?(:'custom_field')
+        if (value = attributes[:'custom_field']).is_a?(Hash)
+          self.custom_field = value
+        end
       end
 
       if attributes.key?(:'delete_protection')
@@ -442,6 +453,7 @@ module Akeyless
           ara_enabled == o.ara_enabled &&
           authentication_credentials == o.authentication_credentials &&
           auto_rotate == o.auto_rotate &&
+          custom_field == o.custom_field &&
           delete_protection == o.delete_protection &&
           description == o.description &&
           enable_agentic_runtime_authority == o.enable_agentic_runtime_authority &&
@@ -485,7 +497,7 @@ module Akeyless
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [access_key, access_key_id, ara_enabled, authentication_credentials, auto_rotate, delete_protection, description, enable_agentic_runtime_authority, enable_ai_quorum, grace_rotation, grace_rotation_hour, grace_rotation_interval, grace_rotation_timing, input_rule, item_custom_fields, json, key, lock_on_read, lock_ttl, max_versions, name, output_rule, password_length, rotate_on_unlock, rotation_event_in, rotation_hour, rotation_interval, rotator_type, skip_dry_run, tags, target_name, token, uid_token, use_capital_letters, use_lower_letters, use_numbers, use_special_characters].hash
+      [access_key, access_key_id, ara_enabled, authentication_credentials, auto_rotate, custom_field, delete_protection, description, enable_agentic_runtime_authority, enable_ai_quorum, grace_rotation, grace_rotation_hour, grace_rotation_interval, grace_rotation_timing, input_rule, item_custom_fields, json, key, lock_on_read, lock_ttl, max_versions, name, output_rule, password_length, rotate_on_unlock, rotation_event_in, rotation_hour, rotation_interval, rotator_type, skip_dry_run, tags, target_name, token, uid_token, use_capital_letters, use_lower_letters, use_numbers, use_special_characters].hash
     end
 
     # Builds the object from hash

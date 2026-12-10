@@ -17,6 +17,9 @@ module Akeyless
   class BastionConfigReplyObj
     attr_accessor :cluster_id
 
+    # Remote Access settings that a bastion's deployment configuration fixes, as paths in this config, shown read only. Ignored on update
+    attr_accessor :deployment_locked
+
     attr_accessor :desktop_app
 
     attr_accessor :gator_cluster_id
@@ -31,6 +34,7 @@ module Akeyless
     def self.attribute_map
       {
         :'cluster_id' => :'cluster_id',
+        :'deployment_locked' => :'deployment_locked',
         :'desktop_app' => :'desktop_app',
         :'gator_cluster_id' => :'gator_cluster_id',
         :'global' => :'global',
@@ -48,6 +52,7 @@ module Akeyless
     def self.openapi_types
       {
         :'cluster_id' => :'String',
+        :'deployment_locked' => :'Array<String>',
         :'desktop_app' => :'SraDesktopAppConf',
         :'gator_cluster_id' => :'Integer',
         :'global' => :'BastionGlobalConf',
@@ -79,6 +84,12 @@ module Akeyless
 
       if attributes.key?(:'cluster_id')
         self.cluster_id = attributes[:'cluster_id']
+      end
+
+      if attributes.key?(:'deployment_locked')
+        if (value = attributes[:'deployment_locked']).is_a?(Array)
+          self.deployment_locked = value
+        end
       end
 
       if attributes.key?(:'desktop_app')
@@ -123,6 +134,7 @@ module Akeyless
       return true if self.equal?(o)
       self.class == o.class &&
           cluster_id == o.cluster_id &&
+          deployment_locked == o.deployment_locked &&
           desktop_app == o.desktop_app &&
           gator_cluster_id == o.gator_cluster_id &&
           global == o.global &&
@@ -139,7 +151,7 @@ module Akeyless
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [cluster_id, desktop_app, gator_cluster_id, global, ssh_bastion, web_bastion].hash
+      [cluster_id, deployment_locked, desktop_app, gator_cluster_id, global, ssh_bastion, web_bastion].hash
     end
 
     # Builds the object from hash

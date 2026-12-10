@@ -25,6 +25,8 @@ module Akeyless
 
     attr_accessor :bastion_details
 
+    attr_accessor :cert_issuer_scep_ra_key_name
+
     attr_accessor :cert_issuer_signer_key_name
 
     attr_accessor :certificate_issue_details
@@ -100,6 +102,9 @@ module Akeyless
 
     attr_accessor :rotation_interval
 
+    # For rotated secrets with rotator type target: whether the protection key of the associated target's current version, which protects the rotated credentials, is backed by a customer fragment. Older target versions keep the key they were saved with. The key name is not returned on purpose: a caller of describe-item may not be allowed to describe the target or its key
+    attr_accessor :rotator_target_with_customer_fragment
+
     attr_accessor :shared_by
 
     attr_accessor :target_versions
@@ -117,6 +122,7 @@ module Akeyless
         :'access_request_status' => :'access_request_status',
         :'auto_rotate' => :'auto_rotate',
         :'bastion_details' => :'bastion_details',
+        :'cert_issuer_scep_ra_key_name' => :'cert_issuer_scep_ra_key_name',
         :'cert_issuer_signer_key_name' => :'cert_issuer_signer_key_name',
         :'certificate_issue_details' => :'certificate_issue_details',
         :'certificates' => :'certificates',
@@ -154,6 +160,7 @@ module Akeyless
         :'protection_key_type' => :'protection_key_type',
         :'public_value' => :'public_value',
         :'rotation_interval' => :'rotation_interval',
+        :'rotator_target_with_customer_fragment' => :'rotator_target_with_customer_fragment',
         :'shared_by' => :'shared_by',
         :'target_versions' => :'target_versions',
         :'usc_sync_associated_items' => :'usc_sync_associated_items',
@@ -174,6 +181,7 @@ module Akeyless
         :'access_request_status' => :'String',
         :'auto_rotate' => :'Boolean',
         :'bastion_details' => :'BastionsList',
+        :'cert_issuer_scep_ra_key_name' => :'String',
         :'cert_issuer_signer_key_name' => :'String',
         :'certificate_issue_details' => :'CertificateIssueInfo',
         :'certificates' => :'String',
@@ -211,6 +219,7 @@ module Akeyless
         :'protection_key_type' => :'String',
         :'public_value' => :'String',
         :'rotation_interval' => :'Integer',
+        :'rotator_target_with_customer_fragment' => :'Boolean',
         :'shared_by' => :'RuleAssigner',
         :'target_versions' => :'Array<TargetItemVersion>',
         :'usc_sync_associated_items' => :'Array<ItemUSCSyncAssociation>',
@@ -257,6 +266,10 @@ module Akeyless
 
       if attributes.key?(:'bastion_details')
         self.bastion_details = attributes[:'bastion_details']
+      end
+
+      if attributes.key?(:'cert_issuer_scep_ra_key_name')
+        self.cert_issuer_scep_ra_key_name = attributes[:'cert_issuer_scep_ra_key_name']
       end
 
       if attributes.key?(:'cert_issuer_signer_key_name')
@@ -419,6 +432,10 @@ module Akeyless
         self.rotation_interval = attributes[:'rotation_interval']
       end
 
+      if attributes.key?(:'rotator_target_with_customer_fragment')
+        self.rotator_target_with_customer_fragment = attributes[:'rotator_target_with_customer_fragment']
+      end
+
       if attributes.key?(:'shared_by')
         self.shared_by = attributes[:'shared_by']
       end
@@ -465,6 +482,7 @@ module Akeyless
           access_request_status == o.access_request_status &&
           auto_rotate == o.auto_rotate &&
           bastion_details == o.bastion_details &&
+          cert_issuer_scep_ra_key_name == o.cert_issuer_scep_ra_key_name &&
           cert_issuer_signer_key_name == o.cert_issuer_signer_key_name &&
           certificate_issue_details == o.certificate_issue_details &&
           certificates == o.certificates &&
@@ -502,6 +520,7 @@ module Akeyless
           protection_key_type == o.protection_key_type &&
           public_value == o.public_value &&
           rotation_interval == o.rotation_interval &&
+          rotator_target_with_customer_fragment == o.rotator_target_with_customer_fragment &&
           shared_by == o.shared_by &&
           target_versions == o.target_versions &&
           usc_sync_associated_items == o.usc_sync_associated_items &&
@@ -517,7 +536,7 @@ module Akeyless
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [access_date, access_date_display, access_request_status, auto_rotate, bastion_details, cert_issuer_signer_key_name, certificate_issue_details, certificates, client_permissions, creation_date, customer_fragment_id, delete_protection, deletion_date, display_id, file_download, gateway_details, is_access_request_enabled, is_enabled, item_accessibility, item_custom_fields_details, item_general_info, item_id, item_metadata, item_name, item_size, item_state, item_sub_type, item_tags, item_targets_assoc, item_type, item_versions, last_access_request_status, last_rotation_date, last_version, linked_details, locking_info, modification_date, next_rotation_date, protection_key_name, protection_key_type, public_value, rotation_interval, shared_by, target_versions, usc_sync_associated_items, with_customer_fragment].hash
+      [access_date, access_date_display, access_request_status, auto_rotate, bastion_details, cert_issuer_scep_ra_key_name, cert_issuer_signer_key_name, certificate_issue_details, certificates, client_permissions, creation_date, customer_fragment_id, delete_protection, deletion_date, display_id, file_download, gateway_details, is_access_request_enabled, is_enabled, item_accessibility, item_custom_fields_details, item_general_info, item_id, item_metadata, item_name, item_size, item_state, item_sub_type, item_tags, item_targets_assoc, item_type, item_versions, last_access_request_status, last_rotation_date, last_version, linked_details, locking_info, modification_date, next_rotation_date, protection_key_name, protection_key_type, public_value, rotation_interval, rotator_target_with_customer_fragment, shared_by, target_versions, usc_sync_associated_items, with_customer_fragment].hash
     end
 
     # Builds the object from hash

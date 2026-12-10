@@ -16,6 +16,9 @@ require 'time'
 module Akeyless
   # updateHashiVaultTarget is a command that updates an existing target. [Deprecated: Use target-update-hashi-vault command]
   class UpdateHashiVaultTarget
+    # Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    attr_accessor :custom_field
+
     # Description of the object
     attr_accessor :description
 
@@ -67,6 +70,7 @@ module Akeyless
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
+        :'custom_field' => :'custom-field',
         :'description' => :'description',
         :'hashi_url' => :'hashi-url',
         :'json' => :'json',
@@ -94,6 +98,7 @@ module Akeyless
     # Attribute type mapping.
     def self.openapi_types
       {
+        :'custom_field' => :'Hash<String, String>',
         :'description' => :'String',
         :'hashi_url' => :'String',
         :'json' => :'Boolean',
@@ -133,6 +138,12 @@ module Akeyless
         end
         h[k.to_sym] = v
       }
+
+      if attributes.key?(:'custom_field')
+        if (value = attributes[:'custom_field']).is_a?(Hash)
+          self.custom_field = value
+        end
+      end
 
       if attributes.key?(:'description')
         self.description = attributes[:'description']
@@ -230,6 +241,7 @@ module Akeyless
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
+          custom_field == o.custom_field &&
           description == o.description &&
           hashi_url == o.hashi_url &&
           json == o.json &&
@@ -257,7 +269,7 @@ module Akeyless
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [description, hashi_url, json, keep_prev_version, key, lock_on_read, lock_ttl, max_versions, name, namespace, new_name, rotate_on_unlock, token, uid_token, update_version, vault_token].hash
+      [custom_field, description, hashi_url, json, keep_prev_version, key, lock_on_read, lock_ttl, max_versions, name, namespace, new_name, rotate_on_unlock, token, uid_token, update_version, vault_token].hash
     end
 
     # Builds the object from hash

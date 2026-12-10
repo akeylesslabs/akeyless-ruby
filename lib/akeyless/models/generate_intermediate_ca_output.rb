@@ -14,25 +14,23 @@ require 'date'
 require 'time'
 
 module Akeyless
+  # The SCEP URL is not returned: build it as <device-reachable Gateway URL>/scep/<issuer_display_id>.
   class GenerateIntermediateCAOutput
-    attr_accessor :certificate_name
-
     attr_accessor :issuer_display_id
 
     attr_accessor :issuer_name
 
     attr_accessor :key_name
 
-    attr_accessor :scep_url
+    attr_accessor :ra_key_name
 
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
-        :'certificate_name' => :'certificate_name',
         :'issuer_display_id' => :'issuer_display_id',
         :'issuer_name' => :'issuer_name',
         :'key_name' => :'key_name',
-        :'scep_url' => :'scep_url'
+        :'ra_key_name' => :'ra_key_name'
       }
     end
 
@@ -44,11 +42,10 @@ module Akeyless
     # Attribute type mapping.
     def self.openapi_types
       {
-        :'certificate_name' => :'String',
         :'issuer_display_id' => :'String',
         :'issuer_name' => :'String',
         :'key_name' => :'String',
-        :'scep_url' => :'String'
+        :'ra_key_name' => :'String'
       }
     end
 
@@ -73,10 +70,6 @@ module Akeyless
         h[k.to_sym] = v
       }
 
-      if attributes.key?(:'certificate_name')
-        self.certificate_name = attributes[:'certificate_name']
-      end
-
       if attributes.key?(:'issuer_display_id')
         self.issuer_display_id = attributes[:'issuer_display_id']
       end
@@ -89,8 +82,8 @@ module Akeyless
         self.key_name = attributes[:'key_name']
       end
 
-      if attributes.key?(:'scep_url')
-        self.scep_url = attributes[:'scep_url']
+      if attributes.key?(:'ra_key_name')
+        self.ra_key_name = attributes[:'ra_key_name']
       end
     end
 
@@ -114,11 +107,10 @@ module Akeyless
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
-          certificate_name == o.certificate_name &&
           issuer_display_id == o.issuer_display_id &&
           issuer_name == o.issuer_name &&
           key_name == o.key_name &&
-          scep_url == o.scep_url
+          ra_key_name == o.ra_key_name
     end
 
     # @see the `==` method
@@ -130,7 +122,7 @@ module Akeyless
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [certificate_name, issuer_display_id, issuer_name, key_name, scep_url].hash
+      [issuer_display_id, issuer_name, key_name, ra_key_name].hash
     end
 
     # Builds the object from hash

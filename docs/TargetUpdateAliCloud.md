@@ -6,6 +6,7 @@
 | ---- | ---- | ----------- | ----- |
 | **access_key** | **String** | AliCloud RAM access key secret | [optional] |
 | **access_key_id** | **String** | AliCloud RAM access key ID | [optional] |
+| **custom_field** | **Hash&lt;String, String&gt;** | Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1&#x3D;value1 -c fieldName2&#x3D;value2 | [optional] |
 | **delete_protection** | **String** | Protection from accidental deletion of this object [true/false] | [optional] |
 | **description** | **String** | Description of the object | [optional] |
 | **generate_external_id** | **Boolean** | A unique auto-generated value used in your AliCloud account when configuring the RAM role trust policy to securely delegate access to Akeyless. Relevant only when using GW cloud ID | [optional] |
@@ -33,6 +34,7 @@ require 'akeyless'
 instance = Akeyless::TargetUpdateAliCloud.new(
   access_key: null,
   access_key_id: null,
+  custom_field: null,
   delete_protection: null,
   description: null,
   generate_external_id: null,

@@ -19,14 +19,26 @@ module Akeyless
 
     attr_accessor :items
 
+    # KeyDetailsIncluded is set when WithKeyDetails was asked for and served; a server without the option leaves it false.
+    attr_accessor :key_details_included
+
+    # KeyDetailsPartial is set when the key details of some keys of this page could not be read: those keys are listed without them.
+    attr_accessor :key_details_partial
+
     attr_accessor :next_page
+
+    # ProtectionKeyNamesPartial is set when WithProtectionKeyName was asked for and the protection keys of some secrets of this page could not be read: those secrets are listed without the name.
+    attr_accessor :protection_key_names_partial
 
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
         :'has_next' => :'has_next',
         :'items' => :'items',
-        :'next_page' => :'next_page'
+        :'key_details_included' => :'key_details_included',
+        :'key_details_partial' => :'key_details_partial',
+        :'next_page' => :'next_page',
+        :'protection_key_names_partial' => :'protection_key_names_partial'
       }
     end
 
@@ -40,7 +52,10 @@ module Akeyless
       {
         :'has_next' => :'Boolean',
         :'items' => :'Array<Item>',
-        :'next_page' => :'String'
+        :'key_details_included' => :'Boolean',
+        :'key_details_partial' => :'Boolean',
+        :'next_page' => :'String',
+        :'protection_key_names_partial' => :'Boolean'
       }
     end
 
@@ -75,8 +90,20 @@ module Akeyless
         end
       end
 
+      if attributes.key?(:'key_details_included')
+        self.key_details_included = attributes[:'key_details_included']
+      end
+
+      if attributes.key?(:'key_details_partial')
+        self.key_details_partial = attributes[:'key_details_partial']
+      end
+
       if attributes.key?(:'next_page')
         self.next_page = attributes[:'next_page']
+      end
+
+      if attributes.key?(:'protection_key_names_partial')
+        self.protection_key_names_partial = attributes[:'protection_key_names_partial']
       end
     end
 
@@ -102,7 +129,10 @@ module Akeyless
       self.class == o.class &&
           has_next == o.has_next &&
           items == o.items &&
-          next_page == o.next_page
+          key_details_included == o.key_details_included &&
+          key_details_partial == o.key_details_partial &&
+          next_page == o.next_page &&
+          protection_key_names_partial == o.protection_key_names_partial
     end
 
     # @see the `==` method
@@ -114,7 +144,7 @@ module Akeyless
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [has_next, items, next_page].hash
+      [has_next, items, key_details_included, key_details_partial, next_page, protection_key_names_partial].hash
     end
 
     # Builds the object from hash

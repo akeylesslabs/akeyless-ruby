@@ -20,6 +20,8 @@ module Akeyless
 
     attr_accessor :connection_type
 
+    attr_accessor :custom_fields
+
     attr_accessor :domain_name
 
     attr_accessor :hostname
@@ -37,6 +39,7 @@ module Akeyless
       {
         :'certificate' => :'certificate',
         :'connection_type' => :'connection_type',
+        :'custom_fields' => :'custom_fields',
         :'domain_name' => :'domain_name',
         :'hostname' => :'hostname',
         :'password' => :'password',
@@ -56,6 +59,7 @@ module Akeyless
       {
         :'certificate' => :'String',
         :'connection_type' => :'String',
+        :'custom_fields' => :'Hash<String, String>',
         :'domain_name' => :'String',
         :'hostname' => :'String',
         :'password' => :'String',
@@ -92,6 +96,12 @@ module Akeyless
 
       if attributes.key?(:'connection_type')
         self.connection_type = attributes[:'connection_type']
+      end
+
+      if attributes.key?(:'custom_fields')
+        if (value = attributes[:'custom_fields']).is_a?(Hash)
+          self.custom_fields = value
+        end
       end
 
       if attributes.key?(:'domain_name')
@@ -141,6 +151,7 @@ module Akeyless
       self.class == o.class &&
           certificate == o.certificate &&
           connection_type == o.connection_type &&
+          custom_fields == o.custom_fields &&
           domain_name == o.domain_name &&
           hostname == o.hostname &&
           password == o.password &&
@@ -158,7 +169,7 @@ module Akeyless
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [certificate, connection_type, domain_name, hostname, password, port, use_tls, username].hash
+      [certificate, connection_type, custom_fields, domain_name, hostname, password, port, use_tls, username].hash
     end
 
     # Builds the object from hash

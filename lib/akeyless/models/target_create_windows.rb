@@ -22,6 +22,9 @@ module Akeyless
     # Type of connection to Windows Server [credentials/parent-target]
     attr_accessor :connection_type
 
+    # Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    attr_accessor :custom_field
+
     # Protection from accidental deletion of this object [true/false]
     attr_accessor :delete_protection
 
@@ -81,6 +84,7 @@ module Akeyless
       {
         :'certificate' => :'certificate',
         :'connection_type' => :'connection-type',
+        :'custom_field' => :'custom-field',
         :'delete_protection' => :'delete_protection',
         :'description' => :'description',
         :'domain' => :'domain',
@@ -112,6 +116,7 @@ module Akeyless
       {
         :'certificate' => :'String',
         :'connection_type' => :'String',
+        :'custom_field' => :'Hash<String, String>',
         :'delete_protection' => :'String',
         :'description' => :'String',
         :'domain' => :'String',
@@ -162,6 +167,12 @@ module Akeyless
         self.connection_type = attributes[:'connection_type']
       else
         self.connection_type = 'credentials'
+      end
+
+      if attributes.key?(:'custom_field')
+        if (value = attributes[:'custom_field']).is_a?(Hash)
+          self.custom_field = value
+        end
       end
 
       if attributes.key?(:'delete_protection')
@@ -293,6 +304,7 @@ module Akeyless
       self.class == o.class &&
           certificate == o.certificate &&
           connection_type == o.connection_type &&
+          custom_field == o.custom_field &&
           delete_protection == o.delete_protection &&
           description == o.description &&
           domain == o.domain &&
@@ -322,7 +334,7 @@ module Akeyless
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [certificate, connection_type, delete_protection, description, domain, hostname, json, key, lock_on_read, lock_ttl, max_versions, name, parent_target_name, password, port, rotate_on_unlock, token, uid_token, use_tls, username].hash
+      [certificate, connection_type, custom_field, delete_protection, description, domain, hostname, json, key, lock_on_read, lock_ttl, max_versions, name, parent_target_name, password, port, rotate_on_unlock, token, uid_token, use_tls, username].hash
     end
 
     # Builds the object from hash

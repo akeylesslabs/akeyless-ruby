@@ -81,7 +81,7 @@ module Akeyless
     # List of the existent tags that will be removed from this item
     attr_accessor :rm_tag
 
-    # StringOrBool accepts JSON strings, booleans, and numbers for backward compatibility with older SDK versions that send boolean values for rotate-after-disconnect.
+    # Rotate after SRA session ends [false/true/0 (immediate) or minutes to delay]
     attr_accessor :rotate_after_disconnect
 
     # Rotate this secret after it is unlocked

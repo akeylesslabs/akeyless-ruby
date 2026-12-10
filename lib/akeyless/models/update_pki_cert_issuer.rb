@@ -75,7 +75,7 @@ module Akeyless
     # Description of the object
     attr_accessor :description
 
-    # A path in which to save generated certificates
+    # A path in which to save generated certificates. SCEP-issued certificates are never stored.
     attr_accessor :destination_path
 
     # If set, generation of wildcard certificates will be disabled.
@@ -147,11 +147,17 @@ module Akeyless
     # List of the existent tags that will be removed from this item
     attr_accessor :rm_tag
 
-    # SCEP challenge type. Only static is supported in this stage
+    # Existing Azure target to associate in dynamic mode
+    attr_accessor :scep_azure_target
+
+    # SCEP challenge type. Supported values: static and dynamic
     attr_accessor :scep_challenge_type
 
     # SCEP static challenge password. Request-only; never returned by Describe
     attr_accessor :scep_password
+
+    # SCEP RA key name (intune mode only)
+    attr_accessor :scep_ra_key_name
 
     # Number of days before expiration to renew certificates
     attr_accessor :scheduled_renew
@@ -224,8 +230,10 @@ module Akeyless
         :'protect_certificates' => :'protect-certificates',
         :'province' => :'province',
         :'rm_tag' => :'rm-tag',
+        :'scep_azure_target' => :'scep-azure-target',
         :'scep_challenge_type' => :'scep-challenge-type',
         :'scep_password' => :'scep-password',
+        :'scep_ra_key_name' => :'scep-ra-key-name',
         :'scheduled_renew' => :'scheduled-renew',
         :'server_flag' => :'server-flag',
         :'signer_key_name' => :'signer-key-name',
@@ -289,8 +297,10 @@ module Akeyless
         :'protect_certificates' => :'Boolean',
         :'province' => :'String',
         :'rm_tag' => :'Array<String>',
+        :'scep_azure_target' => :'String',
         :'scep_challenge_type' => :'String',
         :'scep_password' => :'String',
+        :'scep_ra_key_name' => :'String',
         :'scheduled_renew' => :'Integer',
         :'server_flag' => :'Boolean',
         :'signer_key_name' => :'String',
@@ -305,6 +315,7 @@ module Akeyless
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
+        :'enable_scep',
       ])
     end
 
@@ -517,12 +528,20 @@ module Akeyless
         end
       end
 
+      if attributes.key?(:'scep_azure_target')
+        self.scep_azure_target = attributes[:'scep_azure_target']
+      end
+
       if attributes.key?(:'scep_challenge_type')
         self.scep_challenge_type = attributes[:'scep_challenge_type']
       end
 
       if attributes.key?(:'scep_password')
         self.scep_password = attributes[:'scep_password']
+      end
+
+      if attributes.key?(:'scep_ra_key_name')
+        self.scep_ra_key_name = attributes[:'scep_ra_key_name']
       end
 
       if attributes.key?(:'scheduled_renew')
@@ -634,8 +653,10 @@ module Akeyless
           protect_certificates == o.protect_certificates &&
           province == o.province &&
           rm_tag == o.rm_tag &&
+          scep_azure_target == o.scep_azure_target &&
           scep_challenge_type == o.scep_challenge_type &&
           scep_password == o.scep_password &&
+          scep_ra_key_name == o.scep_ra_key_name &&
           scheduled_renew == o.scheduled_renew &&
           server_flag == o.server_flag &&
           signer_key_name == o.signer_key_name &&
@@ -655,7 +676,7 @@ module Akeyless
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [add_tag, allow_any_name, allow_copy_ext_from_csr, allow_subdomains, allowed_domains, allowed_extra_extensions, allowed_ip_sans, allowed_uri_sans, auto_renew, basic_constraints, client_flag, code_signing_flag, country, create_private_crl, create_private_ocsp, create_public_crl, create_public_ocsp, critical_key_usage, delete_protection, description, destination_path, disable_wildcards, enable_acme, enable_scep, expiration_event_in, gw_cluster_url, is_ca, item_custom_fields, json, key_usage, locality, max_path_len, metadata, name, new_name, not_enforce_hostnames, not_require_cn, ocsp_ttl, organizational_units, organizations, postal_code, protect_certificates, province, rm_tag, scep_challenge_type, scep_password, scheduled_renew, server_flag, signer_key_name, split_certificate_chain, street_address, token, ttl, uid_token].hash
+      [add_tag, allow_any_name, allow_copy_ext_from_csr, allow_subdomains, allowed_domains, allowed_extra_extensions, allowed_ip_sans, allowed_uri_sans, auto_renew, basic_constraints, client_flag, code_signing_flag, country, create_private_crl, create_private_ocsp, create_public_crl, create_public_ocsp, critical_key_usage, delete_protection, description, destination_path, disable_wildcards, enable_acme, enable_scep, expiration_event_in, gw_cluster_url, is_ca, item_custom_fields, json, key_usage, locality, max_path_len, metadata, name, new_name, not_enforce_hostnames, not_require_cn, ocsp_ttl, organizational_units, organizations, postal_code, protect_certificates, province, rm_tag, scep_azure_target, scep_challenge_type, scep_password, scep_ra_key_name, scheduled_renew, server_flag, signer_key_name, split_certificate_chain, street_address, token, ttl, uid_token].hash
     end
 
     # Builds the object from hash

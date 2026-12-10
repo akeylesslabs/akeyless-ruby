@@ -61,6 +61,8 @@ module Akeyless
     # (Optional) EnableMTLS defines if mutual TLS will be used to connect to DB
     attr_accessor :enable_mtls
 
+    attr_accessor :oracle_standby_details
+
     attr_accessor :oracle_wallet_details
 
     attr_accessor :sf_account
@@ -96,6 +98,7 @@ module Akeyless
         :'db_tenant_id' => :'db_tenant_id',
         :'db_user_name' => :'db_user_name',
         :'enable_mtls' => :'enable_mtls',
+        :'oracle_standby_details' => :'oracle_standby_details',
         :'oracle_wallet_details' => :'oracle_wallet_details',
         :'sf_account' => :'sf_account',
         :'skip_server_name_validation' => :'skip_server_name_validation',
@@ -131,6 +134,7 @@ module Akeyless
         :'db_tenant_id' => :'String',
         :'db_user_name' => :'String',
         :'enable_mtls' => :'Boolean',
+        :'oracle_standby_details' => :'OracleStandbyDetails',
         :'oracle_wallet_details' => :'WalletDetails',
         :'sf_account' => :'String',
         :'skip_server_name_validation' => :'String',
@@ -236,6 +240,10 @@ module Akeyless
         self.enable_mtls = attributes[:'enable_mtls']
       end
 
+      if attributes.key?(:'oracle_standby_details')
+        self.oracle_standby_details = attributes[:'oracle_standby_details']
+      end
+
       if attributes.key?(:'oracle_wallet_details')
         self.oracle_wallet_details = attributes[:'oracle_wallet_details']
       end
@@ -296,6 +304,7 @@ module Akeyless
           db_tenant_id == o.db_tenant_id &&
           db_user_name == o.db_user_name &&
           enable_mtls == o.enable_mtls &&
+          oracle_standby_details == o.oracle_standby_details &&
           oracle_wallet_details == o.oracle_wallet_details &&
           sf_account == o.sf_account &&
           skip_server_name_validation == o.skip_server_name_validation &&
@@ -312,7 +321,7 @@ module Akeyless
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [client_certificate, client_key_passphrase, client_private_key, cloud_service_provider, cluster_mode, connection_type, db_client_id, db_client_secret, db_host_name, db_name, db_port, db_private_key, db_private_key_passphrase, db_pwd, db_server_certificates, db_server_name, db_tenant_id, db_user_name, enable_mtls, oracle_wallet_details, sf_account, skip_server_name_validation, ssl_connection_certificate, ssl_connection_mode].hash
+      [client_certificate, client_key_passphrase, client_private_key, cloud_service_provider, cluster_mode, connection_type, db_client_id, db_client_secret, db_host_name, db_name, db_port, db_private_key, db_private_key_passphrase, db_pwd, db_server_certificates, db_server_name, db_tenant_id, db_user_name, enable_mtls, oracle_standby_details, oracle_wallet_details, sf_account, skip_server_name_validation, ssl_connection_certificate, ssl_connection_mode].hash
     end
 
     # Builds the object from hash

@@ -22,6 +22,9 @@ module Akeyless
     # Bind DN Password
     attr_accessor :bind_dn_password
 
+    # Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    attr_accessor :custom_field
+
     # Protection from accidental deletion of this object [true/false]
     attr_accessor :delete_protection
 
@@ -75,6 +78,7 @@ module Akeyless
       {
         :'bind_dn' => :'bind-dn',
         :'bind_dn_password' => :'bind-dn-password',
+        :'custom_field' => :'custom-field',
         :'delete_protection' => :'delete_protection',
         :'description' => :'description',
         :'json' => :'json',
@@ -104,6 +108,7 @@ module Akeyless
       {
         :'bind_dn' => :'String',
         :'bind_dn_password' => :'String',
+        :'custom_field' => :'Hash<String, String>',
         :'delete_protection' => :'String',
         :'description' => :'String',
         :'json' => :'Boolean',
@@ -154,6 +159,12 @@ module Akeyless
         self.bind_dn_password = attributes[:'bind_dn_password']
       else
         self.bind_dn_password = nil
+      end
+
+      if attributes.key?(:'custom_field')
+        if (value = attributes[:'custom_field']).is_a?(Hash)
+          self.custom_field = value
+        end
       end
 
       if attributes.key?(:'delete_protection')
@@ -271,6 +282,7 @@ module Akeyless
       self.class == o.class &&
           bind_dn == o.bind_dn &&
           bind_dn_password == o.bind_dn_password &&
+          custom_field == o.custom_field &&
           delete_protection == o.delete_protection &&
           description == o.description &&
           json == o.json &&
@@ -298,7 +310,7 @@ module Akeyless
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [bind_dn, bind_dn_password, delete_protection, description, json, key, ldap_ca_cert, ldap_url, lock_on_read, lock_ttl, max_versions, name, rotate_on_unlock, server_type, token, token_expiration, uid_token, username].hash
+      [bind_dn, bind_dn_password, custom_field, delete_protection, description, json, key, ldap_ca_cert, ldap_url, lock_on_read, lock_ttl, max_versions, name, rotate_on_unlock, server_type, token, token_expiration, uid_token, username].hash
     end
 
     # Builds the object from hash

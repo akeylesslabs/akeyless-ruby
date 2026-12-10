@@ -22,6 +22,8 @@ module Akeyless
     # Authentication mode: \"username\" or \"token\"
     attr_accessor :auth_mode
 
+    attr_accessor :custom_fields
+
     attr_accessor :password
 
     attr_accessor :splunk_payload
@@ -46,6 +48,7 @@ module Akeyless
       {
         :'audience' => :'audience',
         :'auth_mode' => :'auth_mode',
+        :'custom_fields' => :'custom_fields',
         :'password' => :'password',
         :'splunk_payload' => :'splunk_payload',
         :'splunk_url' => :'splunk_url',
@@ -66,6 +69,7 @@ module Akeyless
       {
         :'audience' => :'String',
         :'auth_mode' => :'String',
+        :'custom_fields' => :'Hash<String, String>',
         :'password' => :'String',
         :'splunk_payload' => :'SplunkPayload',
         :'splunk_url' => :'String',
@@ -103,6 +107,12 @@ module Akeyless
 
       if attributes.key?(:'auth_mode')
         self.auth_mode = attributes[:'auth_mode']
+      end
+
+      if attributes.key?(:'custom_fields')
+        if (value = attributes[:'custom_fields']).is_a?(Hash)
+          self.custom_fields = value
+        end
       end
 
       if attributes.key?(:'password')
@@ -156,6 +166,7 @@ module Akeyless
       self.class == o.class &&
           audience == o.audience &&
           auth_mode == o.auth_mode &&
+          custom_fields == o.custom_fields &&
           password == o.password &&
           splunk_payload == o.splunk_payload &&
           splunk_url == o.splunk_url &&
@@ -174,7 +185,7 @@ module Akeyless
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [audience, auth_mode, password, splunk_payload, splunk_url, token, token_owner, use_tls, username].hash
+      [audience, auth_mode, custom_fields, password, splunk_payload, splunk_url, token, token_owner, use_tls, username].hash
     end
 
     # Builds the object from hash

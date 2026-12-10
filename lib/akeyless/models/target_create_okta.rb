@@ -18,6 +18,9 @@ module Akeyless
     # Okta API token
     attr_accessor :api_token
 
+    # Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    attr_accessor :custom_field
+
     # Protection from accidental deletion of this object [true/false]
     attr_accessor :delete_protection
 
@@ -58,6 +61,7 @@ module Akeyless
     def self.attribute_map
       {
         :'api_token' => :'api-token',
+        :'custom_field' => :'custom-field',
         :'delete_protection' => :'delete_protection',
         :'description' => :'description',
         :'json' => :'json',
@@ -82,6 +86,7 @@ module Akeyless
     def self.openapi_types
       {
         :'api_token' => :'String',
+        :'custom_field' => :'Hash<String, String>',
         :'delete_protection' => :'String',
         :'description' => :'String',
         :'json' => :'Boolean',
@@ -120,6 +125,12 @@ module Akeyless
 
       if attributes.key?(:'api_token')
         self.api_token = attributes[:'api_token']
+      end
+
+      if attributes.key?(:'custom_field')
+        if (value = attributes[:'custom_field']).is_a?(Hash)
+          self.custom_field = value
+        end
       end
 
       if attributes.key?(:'delete_protection')
@@ -201,6 +212,7 @@ module Akeyless
       return true if self.equal?(o)
       self.class == o.class &&
           api_token == o.api_token &&
+          custom_field == o.custom_field &&
           delete_protection == o.delete_protection &&
           description == o.description &&
           json == o.json &&
@@ -224,7 +236,7 @@ module Akeyless
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [api_token, delete_protection, description, json, key, lock_on_read, lock_ttl, max_versions, name, rotate_on_unlock, token, uid_token, url].hash
+      [api_token, custom_field, delete_protection, description, json, key, lock_on_read, lock_ttl, max_versions, name, rotate_on_unlock, token, uid_token, url].hash
     end
 
     # Builds the object from hash

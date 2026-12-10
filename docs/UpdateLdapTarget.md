@@ -7,6 +7,7 @@
 | **bind_dn** | **String** | Bind DN |  |
 | **bind_dn_password** | **String** | Bind DN Password |  |
 | **comment** | **String** | Deprecated - use description | [optional] |
+| **custom_field** | **Hash&lt;String, String&gt;** | Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1&#x3D;value1 -c fieldName2&#x3D;value2 | [optional] |
 | **description** | **String** | Description of the object | [optional] |
 | **json** | **Boolean** | Set output format to JSON | [optional][default to false] |
 | **keep_prev_version** | **String** | Whether to keep previous version [true/false]. If not set, use default according to account settings | [optional] |
@@ -35,6 +36,7 @@ instance = Akeyless::UpdateLdapTarget.new(
   bind_dn: null,
   bind_dn_password: null,
   comment: null,
+  custom_field: null,
   description: null,
   json: null,
   keep_prev_version: null,

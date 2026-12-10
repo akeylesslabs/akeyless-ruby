@@ -99,6 +99,7 @@
 | **cluster_mode** | **Boolean** |  | [optional] |
 | **connection_type** | **String** |  | [optional] |
 | **create_sync_url** | **String** |  | [optional] |
+| **custom_fields** | **Hash&lt;String, String&gt;** |  | [optional] |
 | **db_client_id** | **String** |  | [optional] |
 | **db_client_secret** | **String** |  | [optional] |
 | **db_host_name** | **String** |  | [optional] |
@@ -246,6 +247,7 @@
 | **openai_url** | **String** |  | [optional] |
 | **oracle_creation_statements** | **String** |  | [optional] |
 | **oracle_revocation_statements** | **String** |  | [optional] |
+| **oracle_standby_details** | [**OracleStandbyDetails**](OracleStandbyDetails.md) |  | [optional] |
 | **oracle_wallet_details** | [**WalletDetails**](WalletDetails.md) |  | [optional] |
 | **organization_id** | **String** |  | [optional] |
 | **password** | **String** |  | [optional] |
@@ -419,6 +421,7 @@ instance = Akeyless::DSProducerDetails.new(
   cluster_mode: null,
   connection_type: null,
   create_sync_url: null,
+  custom_fields: null,
   db_client_id: null,
   db_client_secret: null,
   db_host_name: null,
@@ -566,6 +569,7 @@ instance = Akeyless::DSProducerDetails.new(
   openai_url: null,
   oracle_creation_statements: null,
   oracle_revocation_statements: null,
+  oracle_standby_details: null,
   oracle_wallet_details: null,
   organization_id: null,
   password: null,

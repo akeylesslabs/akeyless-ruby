@@ -21,7 +21,10 @@ module Akeyless
     # Filter by item name/username/website or part of it
     attr_accessor :advanced_filter
 
-    # Filter by items with ARA functionality enabled
+    # Filter by items that are AI connectors. Folders under the path are still listed. An older gateway or SaaS ignores it and returns the unfiltered list, which --minimal-view cannot reveal because it omits the marker.
+    attr_accessor :ai_connector_only
+
+    # Filter by AI connectors that an ARA rule lets the caller use
     attr_accessor :ara_only
 
     # Retrieve all items using pagination, when disabled retrieving only first 1000 items
@@ -51,6 +54,7 @@ module Akeyless
     # Filter by items with SRA functionality enabled
     attr_accessor :sra_only
 
+    # The item sub types to filter by: generic, password, file, a dynamic secret type (e.g. aws, mysql) or a rotated secret target type. Items match when any value matches. A rotated secret on a linked target matches linked, not its parent target type.
     attr_accessor :sub_types
 
     # Filter by item tag
@@ -70,6 +74,7 @@ module Akeyless
       {
         :'accessibility' => :'accessibility',
         :'advanced_filter' => :'advanced-filter',
+        :'ai_connector_only' => :'ai-connector-only',
         :'ara_only' => :'ara-only',
         :'auto_pagination' => :'auto-pagination',
         :'current_folder' => :'current-folder',
@@ -98,6 +103,7 @@ module Akeyless
       {
         :'accessibility' => :'String',
         :'advanced_filter' => :'String',
+        :'ai_connector_only' => :'Boolean',
         :'ara_only' => :'Boolean',
         :'auto_pagination' => :'String',
         :'current_folder' => :'Boolean',
@@ -145,6 +151,12 @@ module Akeyless
 
       if attributes.key?(:'advanced_filter')
         self.advanced_filter = attributes[:'advanced_filter']
+      end
+
+      if attributes.key?(:'ai_connector_only')
+        self.ai_connector_only = attributes[:'ai_connector_only']
+      else
+        self.ai_connector_only = false
       end
 
       if attributes.key?(:'ara_only')
@@ -244,6 +256,7 @@ module Akeyless
       self.class == o.class &&
           accessibility == o.accessibility &&
           advanced_filter == o.advanced_filter &&
+          ai_connector_only == o.ai_connector_only &&
           ara_only == o.ara_only &&
           auto_pagination == o.auto_pagination &&
           current_folder == o.current_folder &&
@@ -270,7 +283,7 @@ module Akeyless
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [accessibility, advanced_filter, ara_only, auto_pagination, current_folder, filter, json, minimal_view, modified_after, pagination_token, path, sra_only, sub_types, tag, token, type, uid_token].hash
+      [accessibility, advanced_filter, ai_connector_only, ara_only, auto_pagination, current_folder, filter, json, minimal_view, modified_after, pagination_token, path, sra_only, sub_types, tag, token, type, uid_token].hash
     end
 
     # Builds the object from hash

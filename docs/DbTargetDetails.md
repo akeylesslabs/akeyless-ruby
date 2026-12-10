@@ -23,6 +23,7 @@
 | **db_tenant_id** | **String** |  | [optional] |
 | **db_user_name** | **String** |  | [optional] |
 | **enable_mtls** | **Boolean** | (Optional) EnableMTLS defines if mutual TLS will be used to connect to DB | [optional] |
+| **oracle_standby_details** | [**OracleStandbyDetails**](OracleStandbyDetails.md) |  | [optional] |
 | **oracle_wallet_details** | [**WalletDetails**](WalletDetails.md) |  | [optional] |
 | **sf_account** | **String** |  | [optional] |
 | **skip_server_name_validation** | **String** | (Optional) SkipServerNameValidation disables server name verification while still validating the certificate chain. Postgres treats empty as legacy \&quot;skip hostname validation\&quot;; MySQL treats empty as false. | [optional] |
@@ -54,6 +55,7 @@ instance = Akeyless::DbTargetDetails.new(
   db_tenant_id: null,
   db_user_name: null,
   enable_mtls: null,
+  oracle_standby_details: null,
   oracle_wallet_details: null,
   sf_account: null,
   skip_server_name_validation: null,

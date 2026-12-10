@@ -351,6 +351,198 @@ module Akeyless
       return data, status_code, headers
     end
 
+    # @param ai_connector_add [AiConnectorAdd] 
+    # @param [Hash] opts the optional parameters
+    # @return [AIConnectorOutput]
+    def ai_connector_add(ai_connector_add, opts = {})
+      data, _status_code, _headers = ai_connector_add_with_http_info(ai_connector_add, opts)
+      data
+    end
+
+    # @param ai_connector_add [AiConnectorAdd] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(AIConnectorOutput, Integer, Hash)>] AIConnectorOutput data, response status code and response headers
+    def ai_connector_add_with_http_info(ai_connector_add, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: V2Api.ai_connector_add ...'
+      end
+      # verify the required parameter 'ai_connector_add' is set
+      if @api_client.config.client_side_validation && ai_connector_add.nil?
+        fail ArgumentError, "Missing the required parameter 'ai_connector_add' when calling V2Api.ai_connector_add"
+      end
+      # resource path
+      local_var_path = '/ai-connector-add'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(ai_connector_add)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'AIConnectorOutput'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || []
+
+      new_options = opts.merge(
+        :operation => :"V2Api.ai_connector_add",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: V2Api#ai_connector_add\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # @param ai_connector_list [AiConnectorList] 
+    # @param [Hash] opts the optional parameters
+    # @return [ListItemsInPathOutput]
+    def ai_connector_list(ai_connector_list, opts = {})
+      data, _status_code, _headers = ai_connector_list_with_http_info(ai_connector_list, opts)
+      data
+    end
+
+    # @param ai_connector_list [AiConnectorList] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(ListItemsInPathOutput, Integer, Hash)>] ListItemsInPathOutput data, response status code and response headers
+    def ai_connector_list_with_http_info(ai_connector_list, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: V2Api.ai_connector_list ...'
+      end
+      # verify the required parameter 'ai_connector_list' is set
+      if @api_client.config.client_side_validation && ai_connector_list.nil?
+        fail ArgumentError, "Missing the required parameter 'ai_connector_list' when calling V2Api.ai_connector_list"
+      end
+      # resource path
+      local_var_path = '/ai-connector-list'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(ai_connector_list)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ListItemsInPathOutput'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || []
+
+      new_options = opts.merge(
+        :operation => :"V2Api.ai_connector_list",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: V2Api#ai_connector_list\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # @param ai_connector_remove [AiConnectorRemove] 
+    # @param [Hash] opts the optional parameters
+    # @return [AIConnectorOutput]
+    def ai_connector_remove(ai_connector_remove, opts = {})
+      data, _status_code, _headers = ai_connector_remove_with_http_info(ai_connector_remove, opts)
+      data
+    end
+
+    # @param ai_connector_remove [AiConnectorRemove] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(AIConnectorOutput, Integer, Hash)>] AIConnectorOutput data, response status code and response headers
+    def ai_connector_remove_with_http_info(ai_connector_remove, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: V2Api.ai_connector_remove ...'
+      end
+      # verify the required parameter 'ai_connector_remove' is set
+      if @api_client.config.client_side_validation && ai_connector_remove.nil?
+        fail ArgumentError, "Missing the required parameter 'ai_connector_remove' when calling V2Api.ai_connector_remove"
+      end
+      # resource path
+      local_var_path = '/ai-connector-remove'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(ai_connector_remove)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'AIConnectorOutput'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || []
+
+      new_options = opts.merge(
+        :operation => :"V2Api.ai_connector_remove",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: V2Api#ai_connector_remove\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # @param alias_details [AliasDetails] 
     # @param [Hash] opts the optional parameters
     # @return [Object]
@@ -32926,6 +33118,70 @@ module Akeyless
       return data, status_code, headers
     end
 
+    # @param target_create_generic_acme [TargetCreateGenericACME] 
+    # @param [Hash] opts the optional parameters
+    # @return [TargetCreateOutput]
+    def target_create_generic_acme(target_create_generic_acme, opts = {})
+      data, _status_code, _headers = target_create_generic_acme_with_http_info(target_create_generic_acme, opts)
+      data
+    end
+
+    # @param target_create_generic_acme [TargetCreateGenericACME] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(TargetCreateOutput, Integer, Hash)>] TargetCreateOutput data, response status code and response headers
+    def target_create_generic_acme_with_http_info(target_create_generic_acme, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: V2Api.target_create_generic_acme ...'
+      end
+      # verify the required parameter 'target_create_generic_acme' is set
+      if @api_client.config.client_side_validation && target_create_generic_acme.nil?
+        fail ArgumentError, "Missing the required parameter 'target_create_generic_acme' when calling V2Api.target_create_generic_acme"
+      end
+      # resource path
+      local_var_path = '/target-create-acme'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(target_create_generic_acme)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'TargetCreateOutput'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || []
+
+      new_options = opts.merge(
+        :operation => :"V2Api.target_create_generic_acme",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: V2Api#target_create_generic_acme\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # @param target_create_github [TargetCreateGithub] 
     # @param [Hash] opts the optional parameters
     # @return [TargetCreateOutput]
@@ -35930,6 +36186,70 @@ module Akeyless
       data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: V2Api#target_update_gemini\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # @param target_update_generic_acme [TargetUpdateGenericACME] 
+    # @param [Hash] opts the optional parameters
+    # @return [TargetUpdateOutput]
+    def target_update_generic_acme(target_update_generic_acme, opts = {})
+      data, _status_code, _headers = target_update_generic_acme_with_http_info(target_update_generic_acme, opts)
+      data
+    end
+
+    # @param target_update_generic_acme [TargetUpdateGenericACME] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(TargetUpdateOutput, Integer, Hash)>] TargetUpdateOutput data, response status code and response headers
+    def target_update_generic_acme_with_http_info(target_update_generic_acme, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: V2Api.target_update_generic_acme ...'
+      end
+      # verify the required parameter 'target_update_generic_acme' is set
+      if @api_client.config.client_side_validation && target_update_generic_acme.nil?
+        fail ArgumentError, "Missing the required parameter 'target_update_generic_acme' when calling V2Api.target_update_generic_acme"
+      end
+      # resource path
+      local_var_path = '/target-update-acme'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(target_update_generic_acme)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'TargetUpdateOutput'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || []
+
+      new_options = opts.merge(
+        :operation => :"V2Api.target_update_generic_acme",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: V2Api#target_update_generic_acme\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end

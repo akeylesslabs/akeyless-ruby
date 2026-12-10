@@ -21,6 +21,9 @@ module Akeyless
     # AliCloud RAM access key ID
     attr_accessor :access_key_id
 
+    # Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    attr_accessor :custom_field
+
     # Protection from accidental deletion of this object [true/false]
     attr_accessor :delete_protection
 
@@ -80,6 +83,7 @@ module Akeyless
       {
         :'access_key' => :'access-key',
         :'access_key_id' => :'access-key-id',
+        :'custom_field' => :'custom-field',
         :'delete_protection' => :'delete_protection',
         :'description' => :'description',
         :'generate_external_id' => :'generate-external-id',
@@ -111,6 +115,7 @@ module Akeyless
       {
         :'access_key' => :'String',
         :'access_key_id' => :'String',
+        :'custom_field' => :'Hash<String, String>',
         :'delete_protection' => :'String',
         :'description' => :'String',
         :'generate_external_id' => :'Boolean',
@@ -159,6 +164,12 @@ module Akeyless
 
       if attributes.key?(:'access_key_id')
         self.access_key_id = attributes[:'access_key_id']
+      end
+
+      if attributes.key?(:'custom_field')
+        if (value = attributes[:'custom_field']).is_a?(Hash)
+          self.custom_field = value
+        end
       end
 
       if attributes.key?(:'delete_protection')
@@ -265,6 +276,7 @@ module Akeyless
       self.class == o.class &&
           access_key == o.access_key &&
           access_key_id == o.access_key_id &&
+          custom_field == o.custom_field &&
           delete_protection == o.delete_protection &&
           description == o.description &&
           generate_external_id == o.generate_external_id &&
@@ -294,7 +306,7 @@ module Akeyless
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [access_key, access_key_id, delete_protection, description, generate_external_id, json, keep_prev_version, key, lock_on_read, lock_ttl, max_versions, name, new_name, region, role_arn, rotate_on_unlock, session_token, token, uid_token, use_gw_cloud_identity].hash
+      [access_key, access_key_id, custom_field, delete_protection, description, generate_external_id, json, keep_prev_version, key, lock_on_read, lock_ttl, max_versions, name, new_name, region, role_arn, rotate_on_unlock, session_token, token, uid_token, use_gw_cloud_identity].hash
     end
 
     # Builds the object from hash

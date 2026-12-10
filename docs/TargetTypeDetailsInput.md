@@ -24,6 +24,7 @@
 | **f5_big_ip_target_details** | [**F5BigIpTargetDetails**](F5BigIpTargetDetails.md) |  | [optional] |
 | **gcp_target_details** | [**GcpTargetDetails**](GcpTargetDetails.md) |  | [optional] |
 | **gemini_target_details** | [**GeminiTargetDetails**](GeminiTargetDetails.md) |  | [optional] |
+| **generic_acme_target_details** | [**GenericACMETargetDetails**](GenericACMETargetDetails.md) |  | [optional] |
 | **github_target_details** | [**GithubTargetDetails**](GithubTargetDetails.md) |  | [optional] |
 | **gitlab_target_details** | [**GitlabTargetDetails**](GitlabTargetDetails.md) |  | [optional] |
 | **gke_target_details** | [**GKETargetDetails**](GKETargetDetails.md) |  | [optional] |
@@ -78,6 +79,7 @@ instance = Akeyless::TargetTypeDetailsInput.new(
   f5_big_ip_target_details: null,
   gcp_target_details: null,
   gemini_target_details: null,
+  generic_acme_target_details: null,
   github_target_details: null,
   gitlab_target_details: null,
   gke_target_details: null,

@@ -15,6 +15,8 @@ require 'time'
 
 module Akeyless
   class AzurePayload
+    attr_accessor :azure_target_id
+
     attr_accessor :client
 
     attr_accessor :name
@@ -26,6 +28,7 @@ module Akeyless
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
+        :'azure_target_id' => :'azure_target_id',
         :'client' => :'client',
         :'name' => :'name',
         :'secret' => :'secret',
@@ -41,6 +44,7 @@ module Akeyless
     # Attribute type mapping.
     def self.openapi_types
       {
+        :'azure_target_id' => :'Integer',
         :'client' => :'String',
         :'name' => :'String',
         :'secret' => :'String',
@@ -68,6 +72,10 @@ module Akeyless
         end
         h[k.to_sym] = v
       }
+
+      if attributes.key?(:'azure_target_id')
+        self.azure_target_id = attributes[:'azure_target_id']
+      end
 
       if attributes.key?(:'client')
         self.client = attributes[:'client']
@@ -106,6 +114,7 @@ module Akeyless
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
+          azure_target_id == o.azure_target_id &&
           client == o.client &&
           name == o.name &&
           secret == o.secret &&
@@ -121,7 +130,7 @@ module Akeyless
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [client, name, secret, tenant].hash
+      [azure_target_id, client, name, secret, tenant].hash
     end
 
     # Builds the object from hash

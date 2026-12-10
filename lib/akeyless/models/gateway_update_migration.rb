@@ -246,7 +246,7 @@ module Akeyless
     # Target location in Akeyless for imported secrets
     attr_accessor :target_location
 
-    # Name of existing target to use to create the migration
+    # Name of an existing target whose credentials the migration uses instead of typed-in credentials (relevant only for AWS, Azure Key Vault, GCP, HashiCorp Vault and K8s migrations)
     attr_accessor :target_name
 
     # Authentication token (see `/auth` and `/configure`)

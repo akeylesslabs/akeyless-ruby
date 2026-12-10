@@ -31,6 +31,9 @@ module Akeyless
     # Type of connection [credentials/cloud-identity]
     attr_accessor :connection_type
 
+    # Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    attr_accessor :custom_field
+
     # Description of the object
     attr_accessor :description
 
@@ -84,6 +87,7 @@ module Akeyless
         :'client_secret' => :'client-secret',
         :'comment' => :'comment',
         :'connection_type' => :'connection-type',
+        :'custom_field' => :'custom-field',
         :'description' => :'description',
         :'json' => :'json',
         :'key' => :'key',
@@ -115,6 +119,7 @@ module Akeyless
         :'client_secret' => :'String',
         :'comment' => :'String',
         :'connection_type' => :'String',
+        :'custom_field' => :'Hash<String, String>',
         :'description' => :'String',
         :'json' => :'Boolean',
         :'key' => :'String',
@@ -176,6 +181,12 @@ module Akeyless
         self.connection_type = attributes[:'connection_type']
       else
         self.connection_type = 'credentials'
+      end
+
+      if attributes.key?(:'custom_field')
+        if (value = attributes[:'custom_field']).is_a?(Hash)
+          self.custom_field = value
+        end
       end
 
       if attributes.key?(:'description')
@@ -273,6 +284,7 @@ module Akeyless
           client_secret == o.client_secret &&
           comment == o.comment &&
           connection_type == o.connection_type &&
+          custom_field == o.custom_field &&
           description == o.description &&
           json == o.json &&
           key == o.key &&
@@ -299,7 +311,7 @@ module Akeyless
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [azure_cloud, client_id, client_secret, comment, connection_type, description, json, key, lock_on_read, lock_ttl, max_versions, name, resource_group_name, resource_name, rotate_on_unlock, subscription_id, tenant_id, token, uid_token, use_gw_cloud_identity].hash
+      [azure_cloud, client_id, client_secret, comment, connection_type, custom_field, description, json, key, lock_on_read, lock_ttl, max_versions, name, resource_group_name, resource_name, rotate_on_unlock, subscription_id, tenant_id, token, uid_token, use_gw_cloud_identity].hash
     end
 
     # Builds the object from hash

@@ -15,6 +15,9 @@ require 'time'
 
 module Akeyless
   class TargetUpdateHashiVault
+    # Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    attr_accessor :custom_field
+
     # Protection from accidental deletion of this object [true/false]
     attr_accessor :delete_protection
 
@@ -66,6 +69,7 @@ module Akeyless
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
+        :'custom_field' => :'custom-field',
         :'delete_protection' => :'delete_protection',
         :'description' => :'description',
         :'hashi_url' => :'hashi-url',
@@ -93,6 +97,7 @@ module Akeyless
     # Attribute type mapping.
     def self.openapi_types
       {
+        :'custom_field' => :'Hash<String, String>',
         :'delete_protection' => :'String',
         :'description' => :'String',
         :'hashi_url' => :'String',
@@ -132,6 +137,12 @@ module Akeyless
         end
         h[k.to_sym] = v
       }
+
+      if attributes.key?(:'custom_field')
+        if (value = attributes[:'custom_field']).is_a?(Hash)
+          self.custom_field = value
+        end
+      end
 
       if attributes.key?(:'delete_protection')
         self.delete_protection = attributes[:'delete_protection']
@@ -229,6 +240,7 @@ module Akeyless
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
+          custom_field == o.custom_field &&
           delete_protection == o.delete_protection &&
           description == o.description &&
           hashi_url == o.hashi_url &&
@@ -256,7 +268,7 @@ module Akeyless
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [delete_protection, description, hashi_url, json, keep_prev_version, key, lock_on_read, lock_ttl, max_versions, name, namespace, new_name, rotate_on_unlock, token, uid_token, vault_token].hash
+      [custom_field, delete_protection, description, hashi_url, json, keep_prev_version, key, lock_on_read, lock_ttl, max_versions, name, namespace, new_name, rotate_on_unlock, token, uid_token, vault_token].hash
     end
 
     # Builds the object from hash

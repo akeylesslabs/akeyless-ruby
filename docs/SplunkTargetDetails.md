@@ -6,6 +6,7 @@
 | ---- | ---- | ----------- | ----- |
 | **audience** | **String** | Token audience | [optional] |
 | **auth_mode** | **String** | Authentication mode: \&quot;username\&quot; or \&quot;token\&quot; | [optional] |
+| **custom_fields** | **Hash&lt;String, String&gt;** |  | [optional] |
 | **password** | **String** |  | [optional] |
 | **splunk_payload** | [**SplunkPayload**](SplunkPayload.md) |  | [optional] |
 | **splunk_url** | **String** | Splunk server URL | [optional] |
@@ -22,6 +23,7 @@ require 'akeyless'
 instance = Akeyless::SplunkTargetDetails.new(
   audience: null,
   auth_mode: null,
+  custom_fields: null,
   password: null,
   splunk_payload: null,
   splunk_url: null,

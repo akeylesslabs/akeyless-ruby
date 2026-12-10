@@ -22,6 +22,9 @@ module Akeyless
     # API key for Anthropic
     attr_accessor :api_key
 
+    # Optional Compliance key for ISI scanning, next to the API key or the Gateway cloud identity
+    attr_accessor :compliance_key
+
     # Protection from accidental deletion of this object [true/false]
     attr_accessor :delete_protection
 
@@ -73,7 +76,7 @@ module Akeyless
     # Federation rule ID (fdrl_...), required with use-gw-cloud-identity
     attr_accessor :wif_federation_rule_id
 
-    # Where the Gateway reads its identity token: file (default), gcp, aws or azure
+    # Where the Gateway reads its identity token: file (default), kubernetes, gcp, aws or azure
     attr_accessor :wif_identity_token_source
 
     # Anthropic organization ID (UUID), required with use-gw-cloud-identity
@@ -90,6 +93,7 @@ module Akeyless
       {
         :'anthropic_url' => :'anthropic-url',
         :'api_key' => :'api-key',
+        :'compliance_key' => :'compliance-key',
         :'delete_protection' => :'delete_protection',
         :'description' => :'description',
         :'json' => :'json',
@@ -124,6 +128,7 @@ module Akeyless
       {
         :'anthropic_url' => :'String',
         :'api_key' => :'String',
+        :'compliance_key' => :'String',
         :'delete_protection' => :'String',
         :'description' => :'String',
         :'json' => :'Boolean',
@@ -177,6 +182,10 @@ module Akeyless
 
       if attributes.key?(:'api_key')
         self.api_key = attributes[:'api_key']
+      end
+
+      if attributes.key?(:'compliance_key')
+        self.compliance_key = attributes[:'compliance_key']
       end
 
       if attributes.key?(:'delete_protection')
@@ -299,6 +308,7 @@ module Akeyless
       self.class == o.class &&
           anthropic_url == o.anthropic_url &&
           api_key == o.api_key &&
+          compliance_key == o.compliance_key &&
           delete_protection == o.delete_protection &&
           description == o.description &&
           json == o.json &&
@@ -331,7 +341,7 @@ module Akeyless
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [anthropic_url, api_key, delete_protection, description, json, keep_prev_version, key, lock_on_read, lock_ttl, max_versions, name, new_comment, new_name, rotate_on_unlock, token, uid_token, use_gw_cloud_identity, wif_azure_audience, wif_federation_rule_id, wif_identity_token_source, wif_organization_id, wif_service_account_id, wif_workspace_id].hash
+      [anthropic_url, api_key, compliance_key, delete_protection, description, json, keep_prev_version, key, lock_on_read, lock_ttl, max_versions, name, new_comment, new_name, rotate_on_unlock, token, uid_token, use_gw_cloud_identity, wif_azure_audience, wif_federation_rule_id, wif_identity_token_source, wif_organization_id, wif_service_account_id, wif_workspace_id].hash
     end
 
     # Builds the object from hash

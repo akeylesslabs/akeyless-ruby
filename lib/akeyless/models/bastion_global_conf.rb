@@ -15,9 +15,15 @@ require 'time'
 
 module Akeyless
   class BastionGlobalConf
+    # Access IDs allowed to open a Remote Access session. An empty list allows every caller that passes RBAC
+    attr_accessor :allowed_access_ids
+
     attr_accessor :allowed_bastion_urls
 
     attr_accessor :allowed_ssh_url
+
+    # Access IDs refused a Remote Access session, even when allowed
+    attr_accessor :blocked_access_ids
 
     attr_accessor :default_session_ttl_minutes
 
@@ -30,8 +36,10 @@ module Akeyless
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
+        :'allowed_access_ids' => :'allowed_access_ids',
         :'allowed_bastion_urls' => :'allowed_bastion_urls',
         :'allowed_ssh_url' => :'allowed_ssh_url',
+        :'blocked_access_ids' => :'blocked_access_ids',
         :'default_session_ttl_minutes' => :'default_session_ttl_minutes',
         :'legacy_signing_alg' => :'legacy_signing_alg',
         :'rdp_username_sub_claim' => :'rdp_username_sub_claim',
@@ -47,8 +55,10 @@ module Akeyless
     # Attribute type mapping.
     def self.openapi_types
       {
+        :'allowed_access_ids' => :'Array<String>',
         :'allowed_bastion_urls' => :'Array<String>',
         :'allowed_ssh_url' => :'String',
+        :'blocked_access_ids' => :'Array<String>',
         :'default_session_ttl_minutes' => :'Integer',
         :'legacy_signing_alg' => :'Boolean',
         :'rdp_username_sub_claim' => :'String',
@@ -77,6 +87,12 @@ module Akeyless
         h[k.to_sym] = v
       }
 
+      if attributes.key?(:'allowed_access_ids')
+        if (value = attributes[:'allowed_access_ids']).is_a?(Array)
+          self.allowed_access_ids = value
+        end
+      end
+
       if attributes.key?(:'allowed_bastion_urls')
         if (value = attributes[:'allowed_bastion_urls']).is_a?(Array)
           self.allowed_bastion_urls = value
@@ -85,6 +101,12 @@ module Akeyless
 
       if attributes.key?(:'allowed_ssh_url')
         self.allowed_ssh_url = attributes[:'allowed_ssh_url']
+      end
+
+      if attributes.key?(:'blocked_access_ids')
+        if (value = attributes[:'blocked_access_ids']).is_a?(Array)
+          self.blocked_access_ids = value
+        end
       end
 
       if attributes.key?(:'default_session_ttl_minutes')
@@ -124,8 +146,10 @@ module Akeyless
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
+          allowed_access_ids == o.allowed_access_ids &&
           allowed_bastion_urls == o.allowed_bastion_urls &&
           allowed_ssh_url == o.allowed_ssh_url &&
+          blocked_access_ids == o.blocked_access_ids &&
           default_session_ttl_minutes == o.default_session_ttl_minutes &&
           legacy_signing_alg == o.legacy_signing_alg &&
           rdp_username_sub_claim == o.rdp_username_sub_claim &&
@@ -141,7 +165,7 @@ module Akeyless
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [allowed_bastion_urls, allowed_ssh_url, default_session_ttl_minutes, legacy_signing_alg, rdp_username_sub_claim, ssh_username_sub_claim].hash
+      [allowed_access_ids, allowed_bastion_urls, allowed_ssh_url, blocked_access_ids, default_session_ttl_minutes, legacy_signing_alg, rdp_username_sub_claim, ssh_username_sub_claim].hash
     end
 
     # Builds the object from hash

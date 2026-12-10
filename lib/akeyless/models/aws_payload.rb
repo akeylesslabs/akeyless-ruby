@@ -15,18 +15,25 @@ require 'time'
 
 module Akeyless
   class AWSPayload
+    attr_accessor :aws_target_id
+
     attr_accessor :key
 
     attr_accessor :region
 
     attr_accessor :secret
 
+    # SessionToken is filled only at run time, from the target; a request that sets it is refused
+    attr_accessor :session_token
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
+        :'aws_target_id' => :'aws_target_id',
         :'key' => :'key',
         :'region' => :'region',
-        :'secret' => :'secret'
+        :'secret' => :'secret',
+        :'session_token' => :'session_token'
       }
     end
 
@@ -38,9 +45,11 @@ module Akeyless
     # Attribute type mapping.
     def self.openapi_types
       {
+        :'aws_target_id' => :'Integer',
         :'key' => :'String',
         :'region' => :'String',
-        :'secret' => :'String'
+        :'secret' => :'String',
+        :'session_token' => :'String'
       }
     end
 
@@ -65,6 +74,10 @@ module Akeyless
         h[k.to_sym] = v
       }
 
+      if attributes.key?(:'aws_target_id')
+        self.aws_target_id = attributes[:'aws_target_id']
+      end
+
       if attributes.key?(:'key')
         self.key = attributes[:'key']
       end
@@ -75,6 +88,10 @@ module Akeyless
 
       if attributes.key?(:'secret')
         self.secret = attributes[:'secret']
+      end
+
+      if attributes.key?(:'session_token')
+        self.session_token = attributes[:'session_token']
       end
     end
 
@@ -98,9 +115,11 @@ module Akeyless
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
+          aws_target_id == o.aws_target_id &&
           key == o.key &&
           region == o.region &&
-          secret == o.secret
+          secret == o.secret &&
+          session_token == o.session_token
     end
 
     # @see the `==` method
@@ -112,7 +131,7 @@ module Akeyless
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [key, region, secret].hash
+      [aws_target_id, key, region, secret, session_token].hash
     end
 
     # Builds the object from hash

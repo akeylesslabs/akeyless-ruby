@@ -20,6 +20,9 @@ module Akeyless
 
     attr_accessor :api_key
 
+    # ComplianceKey is an optional Compliance key (sk-ant-api01-...) created in claude.ai > Organization settings > API. It is a second credential next to the API key or the Gateway Cloud Identity, never a replacement: the ISI scanner reads the Compliance API with it. Allowed in both credential modes.
+    attr_accessor :compliance_key
+
     # UseGatewayCloudIdentity authenticates with Anthropic Workload Identity Federation instead of ApiKey: the Gateway exchanges its own identity token for a short-lived Anthropic access token. ApiKey must be empty. See go/src/targets/llm/anthropic_wif_client.go.
     attr_accessor :use_gw_cloud_identity
 
@@ -29,7 +32,7 @@ module Akeyless
     # WIFFederationRuleID is the federation rule ID (fdrl_...).
     attr_accessor :wif_federation_rule_id
 
-    # WIFIdentityTokenSource selects where the Gateway takes its identity token: file (default, projected Kubernetes or SPIFFE token), gcp (Google Cloud metadata server), aws (STS web identity token) or azure (Microsoft Entra ID).
+    # WIFIdentityTokenSource selects where the Gateway takes its identity token: file (default, projected Kubernetes or SPIFFE token), kubernetes (TokenRequest for the Gateway's own service account), gcp (Google Cloud metadata server), aws (STS web identity token) or azure (Microsoft Entra ID).
     attr_accessor :wif_identity_token_source
 
     # WIFOrganizationID is the UUID of the Anthropic organization.
@@ -46,6 +49,7 @@ module Akeyless
       {
         :'anthropic_url' => :'anthropic_url',
         :'api_key' => :'api_key',
+        :'compliance_key' => :'compliance_key',
         :'use_gw_cloud_identity' => :'use_gw_cloud_identity',
         :'wif_azure_audience' => :'wif_azure_audience',
         :'wif_federation_rule_id' => :'wif_federation_rule_id',
@@ -66,6 +70,7 @@ module Akeyless
       {
         :'anthropic_url' => :'String',
         :'api_key' => :'String',
+        :'compliance_key' => :'String',
         :'use_gw_cloud_identity' => :'Boolean',
         :'wif_azure_audience' => :'String',
         :'wif_federation_rule_id' => :'String',
@@ -103,6 +108,10 @@ module Akeyless
 
       if attributes.key?(:'api_key')
         self.api_key = attributes[:'api_key']
+      end
+
+      if attributes.key?(:'compliance_key')
+        self.compliance_key = attributes[:'compliance_key']
       end
 
       if attributes.key?(:'use_gw_cloud_identity')
@@ -156,6 +165,7 @@ module Akeyless
       self.class == o.class &&
           anthropic_url == o.anthropic_url &&
           api_key == o.api_key &&
+          compliance_key == o.compliance_key &&
           use_gw_cloud_identity == o.use_gw_cloud_identity &&
           wif_azure_audience == o.wif_azure_audience &&
           wif_federation_rule_id == o.wif_federation_rule_id &&
@@ -174,7 +184,7 @@ module Akeyless
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [anthropic_url, api_key, use_gw_cloud_identity, wif_azure_audience, wif_federation_rule_id, wif_identity_token_source, wif_organization_id, wif_service_account_id, wif_workspace_id].hash
+      [anthropic_url, api_key, compliance_key, use_gw_cloud_identity, wif_azure_audience, wif_federation_rule_id, wif_identity_token_source, wif_organization_id, wif_service_account_id, wif_workspace_id].hash
     end
 
     # Builds the object from hash

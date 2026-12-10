@@ -4,6 +4,7 @@
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
+| **custom_fields** | **Hash&lt;String, String&gt;** |  | [optional] |
 | **implementation_type** | **String** |  | [optional] |
 | **ldap_audience** | **String** |  | [optional] |
 | **ldap_bind_dn** | **String** |  | [optional] |
@@ -19,6 +20,7 @@
 require 'akeyless'
 
 instance = Akeyless::LdapTargetDetails.new(
+  custom_fields: null,
   implementation_type: null,
   ldap_audience: null,
   ldap_bind_dn: null,

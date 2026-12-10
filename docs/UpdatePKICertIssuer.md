@@ -24,7 +24,7 @@
 | **critical_key_usage** | **String** | Mark key usage as critical [true/false] | [optional][default to &#39;true&#39;] |
 | **delete_protection** | **String** | Protection from accidental deletion of this object [true/false] | [optional] |
 | **description** | **String** | Description of the object | [optional] |
-| **destination_path** | **String** | A path in which to save generated certificates | [optional] |
+| **destination_path** | **String** | A path in which to save generated certificates. SCEP-issued certificates are never stored. | [optional] |
 | **disable_wildcards** | **Boolean** | If set, generation of wildcard certificates will be disabled. | [optional] |
 | **enable_acme** | **Boolean** | If set, the cert issuer will support the acme protocol | [optional] |
 | **enable_scep** | **Boolean** | If set, the cert issuer will support the scep protocol | [optional] |
@@ -48,8 +48,10 @@
 | **protect_certificates** | **Boolean** | Whether to protect generated certificates from deletion | [optional] |
 | **province** | **String** | A comma-separated list of provinces that will be set in the issued certificate | [optional] |
 | **rm_tag** | **Array&lt;String&gt;** | List of the existent tags that will be removed from this item | [optional] |
-| **scep_challenge_type** | **String** | SCEP challenge type. Only static is supported in this stage | [optional] |
+| **scep_azure_target** | **String** | Existing Azure target to associate in dynamic mode | [optional] |
+| **scep_challenge_type** | **String** | SCEP challenge type. Supported values: static and dynamic | [optional] |
 | **scep_password** | **String** | SCEP static challenge password. Request-only; never returned by Describe | [optional] |
+| **scep_ra_key_name** | **String** | SCEP RA key name (intune mode only) | [optional] |
 | **scheduled_renew** | **Integer** | Number of days before expiration to renew certificates | [optional] |
 | **server_flag** | **Boolean** | If set, certificates will be flagged for server auth use | [optional] |
 | **signer_key_name** | **String** | A key to sign the certificate with, required in Private CA mode | [optional] |
@@ -109,8 +111,10 @@ instance = Akeyless::UpdatePKICertIssuer.new(
   protect_certificates: null,
   province: null,
   rm_tag: null,
+  scep_azure_target: null,
   scep_challenge_type: null,
   scep_password: null,
+  scep_ra_key_name: null,
   scheduled_renew: null,
   server_flag: null,
   signer_key_name: null,

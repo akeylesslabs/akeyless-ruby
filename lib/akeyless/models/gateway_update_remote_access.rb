@@ -16,11 +16,29 @@ require 'time'
 module Akeyless
   # gatewayUpdateRemoteAccess is a command that update remote access config
   class GatewayUpdateRemoteAccess
+    # Allow SSH agent forwarding through the bastion, so a session can hop on to further hosts [true/false]
+    attr_accessor :allow_agent_forwarding
+
+    # Allow SSH port forwarding through the bastion [true/false]
+    attr_accessor :allow_port_forwarding
+
+    # Access ID allowed to open Remote Access sessions. Repeat the flag to list several. When the list is not empty, only the listed access IDs can connect. Pass an empty value to clear the list
+    attr_accessor :allowed_access_ids
+
     # Specify a valid SSH-URL to tunnel to SSH session
     attr_accessor :allowed_ssh_url
 
     # List of valid URLs to redirect from the Portal back to the remote access server (in a comma-delimited list)
     attr_accessor :allowed_urls
+
+    # Access ID refused Remote Access sessions, even when allowed. Repeat the flag to list several. Pass an empty value to clear the list
+    attr_accessor :blocked_access_ids
+
+    # Record every keystroke exactly as entered in SSH session logs, including input typed at hidden prompts such as password prompts [true/false]
+    attr_accessor :capture_keystrokes
+
+    # Include the target's terminal output in SSH session logs. When set to false, only executed commands are recorded [true/false]
+    attr_accessor :capture_output
 
     # Default session TTL in minutes
     attr_accessor :default_session_ttl_minutes
@@ -40,6 +58,12 @@ module Akeyless
     # Signs SSH certificates using legacy ssh-rsa-cert-01@openssh.com signing algorithm [true/false]
     attr_accessor :legacy_ssh_algorithm
 
+    # An additional RE2 regular expression for redacting values from SSH session logs. Repeat the flag to add more patterns, or pass an empty value to remove all custom patterns
+    attr_accessor :mask_patterns
+
+    # Redact values that match known secret formats in SSH session logs, replacing them with [masked] [true/false]
+    attr_accessor :mask_secrets
+
     # Specify the usernameSubClaim that exists inside the IDP JWT, e.g. email
     attr_accessor :rdp_target_configuration
 
@@ -55,14 +79,22 @@ module Akeyless
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
+        :'allow_agent_forwarding' => :'allow-agent-forwarding',
+        :'allow_port_forwarding' => :'allow-port-forwarding',
+        :'allowed_access_ids' => :'allowed-access-ids',
         :'allowed_ssh_url' => :'allowed-ssh-url',
         :'allowed_urls' => :'allowed-urls',
+        :'blocked_access_ids' => :'blocked-access-ids',
+        :'capture_keystrokes' => :'capture-keystrokes',
+        :'capture_output' => :'capture-output',
         :'default_session_ttl_minutes' => :'default-session-ttl-minutes',
         :'hide_session_recording' => :'hide-session-recording',
         :'json' => :'json',
         :'kexalgs' => :'kexalgs',
         :'keyboard_layout' => :'keyboard-layout',
         :'legacy_ssh_algorithm' => :'legacy-ssh-algorithm',
+        :'mask_patterns' => :'mask-patterns',
+        :'mask_secrets' => :'mask-secrets',
         :'rdp_target_configuration' => :'rdp-target-configuration',
         :'ssh_target_configuration' => :'ssh-target-configuration',
         :'token' => :'token',
@@ -78,14 +110,22 @@ module Akeyless
     # Attribute type mapping.
     def self.openapi_types
       {
+        :'allow_agent_forwarding' => :'String',
+        :'allow_port_forwarding' => :'String',
+        :'allowed_access_ids' => :'Array<String>',
         :'allowed_ssh_url' => :'String',
         :'allowed_urls' => :'String',
+        :'blocked_access_ids' => :'Array<String>',
+        :'capture_keystrokes' => :'String',
+        :'capture_output' => :'String',
         :'default_session_ttl_minutes' => :'String',
         :'hide_session_recording' => :'String',
         :'json' => :'Boolean',
         :'kexalgs' => :'String',
         :'keyboard_layout' => :'String',
         :'legacy_ssh_algorithm' => :'String',
+        :'mask_patterns' => :'Array<String>',
+        :'mask_secrets' => :'String',
         :'rdp_target_configuration' => :'String',
         :'ssh_target_configuration' => :'String',
         :'token' => :'String',
@@ -114,6 +154,20 @@ module Akeyless
         h[k.to_sym] = v
       }
 
+      if attributes.key?(:'allow_agent_forwarding')
+        self.allow_agent_forwarding = attributes[:'allow_agent_forwarding']
+      end
+
+      if attributes.key?(:'allow_port_forwarding')
+        self.allow_port_forwarding = attributes[:'allow_port_forwarding']
+      end
+
+      if attributes.key?(:'allowed_access_ids')
+        if (value = attributes[:'allowed_access_ids']).is_a?(Array)
+          self.allowed_access_ids = value
+        end
+      end
+
       if attributes.key?(:'allowed_ssh_url')
         self.allowed_ssh_url = attributes[:'allowed_ssh_url']
       else
@@ -124,6 +178,20 @@ module Akeyless
         self.allowed_urls = attributes[:'allowed_urls']
       else
         self.allowed_urls = 'use-existing'
+      end
+
+      if attributes.key?(:'blocked_access_ids')
+        if (value = attributes[:'blocked_access_ids']).is_a?(Array)
+          self.blocked_access_ids = value
+        end
+      end
+
+      if attributes.key?(:'capture_keystrokes')
+        self.capture_keystrokes = attributes[:'capture_keystrokes']
+      end
+
+      if attributes.key?(:'capture_output')
+        self.capture_output = attributes[:'capture_output']
       end
 
       if attributes.key?(:'default_session_ttl_minutes')
@@ -156,6 +224,16 @@ module Akeyless
 
       if attributes.key?(:'legacy_ssh_algorithm')
         self.legacy_ssh_algorithm = attributes[:'legacy_ssh_algorithm']
+      end
+
+      if attributes.key?(:'mask_patterns')
+        if (value = attributes[:'mask_patterns']).is_a?(Array)
+          self.mask_patterns = value
+        end
+      end
+
+      if attributes.key?(:'mask_secrets')
+        self.mask_secrets = attributes[:'mask_secrets']
       end
 
       if attributes.key?(:'rdp_target_configuration')
@@ -199,14 +277,22 @@ module Akeyless
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
+          allow_agent_forwarding == o.allow_agent_forwarding &&
+          allow_port_forwarding == o.allow_port_forwarding &&
+          allowed_access_ids == o.allowed_access_ids &&
           allowed_ssh_url == o.allowed_ssh_url &&
           allowed_urls == o.allowed_urls &&
+          blocked_access_ids == o.blocked_access_ids &&
+          capture_keystrokes == o.capture_keystrokes &&
+          capture_output == o.capture_output &&
           default_session_ttl_minutes == o.default_session_ttl_minutes &&
           hide_session_recording == o.hide_session_recording &&
           json == o.json &&
           kexalgs == o.kexalgs &&
           keyboard_layout == o.keyboard_layout &&
           legacy_ssh_algorithm == o.legacy_ssh_algorithm &&
+          mask_patterns == o.mask_patterns &&
+          mask_secrets == o.mask_secrets &&
           rdp_target_configuration == o.rdp_target_configuration &&
           ssh_target_configuration == o.ssh_target_configuration &&
           token == o.token &&
@@ -222,7 +308,7 @@ module Akeyless
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [allowed_ssh_url, allowed_urls, default_session_ttl_minutes, hide_session_recording, json, kexalgs, keyboard_layout, legacy_ssh_algorithm, rdp_target_configuration, ssh_target_configuration, token, uid_token].hash
+      [allow_agent_forwarding, allow_port_forwarding, allowed_access_ids, allowed_ssh_url, allowed_urls, blocked_access_ids, capture_keystrokes, capture_output, default_session_ttl_minutes, hide_session_recording, json, kexalgs, keyboard_layout, legacy_ssh_algorithm, mask_patterns, mask_secrets, rdp_target_configuration, ssh_target_configuration, token, uid_token].hash
     end
 
     # Builds the object from hash

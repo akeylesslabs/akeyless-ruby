@@ -19,6 +19,8 @@ module Akeyless
 
     attr_accessor :access_key_id
 
+    attr_accessor :custom_fields
+
     attr_accessor :gw_cloud_identity_external_id_opt
 
     attr_accessor :region
@@ -32,6 +34,7 @@ module Akeyless
       {
         :'access_key' => :'access_key',
         :'access_key_id' => :'access_key_id',
+        :'custom_fields' => :'custom_fields',
         :'gw_cloud_identity_external_id_opt' => :'gw_cloud_identity_external_id_opt',
         :'region' => :'region',
         :'session_token' => :'session_token',
@@ -49,6 +52,7 @@ module Akeyless
       {
         :'access_key' => :'String',
         :'access_key_id' => :'String',
+        :'custom_fields' => :'Hash<String, String>',
         :'gw_cloud_identity_external_id_opt' => :'AWSGatewayCloudIdentityExternalIdOpt',
         :'region' => :'String',
         :'session_token' => :'String',
@@ -83,6 +87,12 @@ module Akeyless
 
       if attributes.key?(:'access_key_id')
         self.access_key_id = attributes[:'access_key_id']
+      end
+
+      if attributes.key?(:'custom_fields')
+        if (value = attributes[:'custom_fields']).is_a?(Hash)
+          self.custom_fields = value
+        end
       end
 
       if attributes.key?(:'gw_cloud_identity_external_id_opt')
@@ -124,6 +134,7 @@ module Akeyless
       self.class == o.class &&
           access_key == o.access_key &&
           access_key_id == o.access_key_id &&
+          custom_fields == o.custom_fields &&
           gw_cloud_identity_external_id_opt == o.gw_cloud_identity_external_id_opt &&
           region == o.region &&
           session_token == o.session_token &&
@@ -139,7 +150,7 @@ module Akeyless
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [access_key, access_key_id, gw_cloud_identity_external_id_opt, region, session_token, use_gw_cloud_identity].hash
+      [access_key, access_key_id, custom_fields, gw_cloud_identity_external_id_opt, region, session_token, use_gw_cloud_identity].hash
     end
 
     # Builds the object from hash

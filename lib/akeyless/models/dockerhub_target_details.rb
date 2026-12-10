@@ -16,6 +16,8 @@ require 'time'
 module Akeyless
   # DockerhubTargetDetails
   class DockerhubTargetDetails
+    attr_accessor :custom_fields
+
     attr_accessor :password
 
     attr_accessor :user_name
@@ -23,6 +25,7 @@ module Akeyless
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
+        :'custom_fields' => :'custom_fields',
         :'password' => :'password',
         :'user_name' => :'user_name'
       }
@@ -36,6 +39,7 @@ module Akeyless
     # Attribute type mapping.
     def self.openapi_types
       {
+        :'custom_fields' => :'Hash<String, String>',
         :'password' => :'String',
         :'user_name' => :'String'
       }
@@ -61,6 +65,12 @@ module Akeyless
         end
         h[k.to_sym] = v
       }
+
+      if attributes.key?(:'custom_fields')
+        if (value = attributes[:'custom_fields']).is_a?(Hash)
+          self.custom_fields = value
+        end
+      end
 
       if attributes.key?(:'password')
         self.password = attributes[:'password']
@@ -91,6 +101,7 @@ module Akeyless
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
+          custom_fields == o.custom_fields &&
           password == o.password &&
           user_name == o.user_name
     end
@@ -104,7 +115,7 @@ module Akeyless
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [password, user_name].hash
+      [custom_fields, password, user_name].hash
     end
 
     # Builds the object from hash

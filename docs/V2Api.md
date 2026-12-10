@@ -9,6 +9,9 @@ All URIs are relative to *https://api.akeyless.io*
 | [**account_custom_field_get**](V2Api.md#account_custom_field_get) | **POST** /account-custom-field-get | Get an account custom field by ID. |
 | [**account_custom_field_list**](V2Api.md#account_custom_field_list) | **POST** /account-custom-field-list | List all account custom fields. |
 | [**account_custom_field_update**](V2Api.md#account_custom_field_update) | **POST** /account-custom-field-update | Update a custom field. |
+| [**ai_connector_add**](V2Api.md#ai_connector_add) | **POST** /ai-connector-add |  |
+| [**ai_connector_list**](V2Api.md#ai_connector_list) | **POST** /ai-connector-list |  |
+| [**ai_connector_remove**](V2Api.md#ai_connector_remove) | **POST** /ai-connector-remove |  |
 | [**alias_details**](V2Api.md#alias_details) | **POST** /alias-details |  |
 | [**assoc_role_auth_method**](V2Api.md#assoc_role_auth_method) | **POST** /assoc-role-am |  |
 | [**assoc_target_item**](V2Api.md#assoc_target_item) | **POST** /assoc-target-item |  |
@@ -520,6 +523,7 @@ All URIs are relative to *https://api.akeyless.io*
 | [**target_create_f5_big_ip**](V2Api.md#target_create_f5_big_ip) | **POST** /target-create-f5-big-ip |  |
 | [**target_create_gcp**](V2Api.md#target_create_gcp) | **POST** /target-create-gcp |  |
 | [**target_create_gemini**](V2Api.md#target_create_gemini) | **POST** /target-create-gemini |  |
+| [**target_create_generic_acme**](V2Api.md#target_create_generic_acme) | **POST** /target-create-acme |  |
 | [**target_create_github**](V2Api.md#target_create_github) | **POST** /target-create-github |  |
 | [**target_create_gitlab**](V2Api.md#target_create_gitlab) | **POST** /target-create-gitlab |  |
 | [**target_create_gke**](V2Api.md#target_create_gke) | **POST** /target-create-gke |  |
@@ -567,6 +571,7 @@ All URIs are relative to *https://api.akeyless.io*
 | [**target_update_f5_big_ip**](V2Api.md#target_update_f5_big_ip) | **POST** /target-update-f5-big-ip |  |
 | [**target_update_gcp**](V2Api.md#target_update_gcp) | **POST** /target-update-gcp |  |
 | [**target_update_gemini**](V2Api.md#target_update_gemini) | **POST** /target-update-gemini |  |
+| [**target_update_generic_acme**](V2Api.md#target_update_generic_acme) | **POST** /target-update-acme |  |
 | [**target_update_github**](V2Api.md#target_update_github) | **POST** /target-update-github |  |
 | [**target_update_gitlab**](V2Api.md#target_update_gitlab) | **POST** /target-update-gitlab |  |
 | [**target_update_gke**](V2Api.md#target_update_gke) | **POST** /target-update-gke |  |
@@ -983,6 +988,192 @@ end
 ### Return type
 
 **Object**
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## ai_connector_add
+
+> <AIConnectorOutput> ai_connector_add(ai_connector_add)
+
+
+
+### Examples
+
+```ruby
+require 'time'
+require 'akeyless'
+
+api_instance = Akeyless::V2Api.new
+ai_connector_add = Akeyless::AiConnectorAdd.new({name: 'name_example'}) # AiConnectorAdd | 
+
+begin
+  
+  result = api_instance.ai_connector_add(ai_connector_add)
+  p result
+rescue Akeyless::ApiError => e
+  puts "Error when calling V2Api->ai_connector_add: #{e}"
+end
+```
+
+#### Using the ai_connector_add_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<AIConnectorOutput>, Integer, Hash)> ai_connector_add_with_http_info(ai_connector_add)
+
+```ruby
+begin
+  
+  data, status_code, headers = api_instance.ai_connector_add_with_http_info(ai_connector_add)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <AIConnectorOutput>
+rescue Akeyless::ApiError => e
+  puts "Error when calling V2Api->ai_connector_add_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **ai_connector_add** | [**AiConnectorAdd**](AiConnectorAdd.md) |  |  |
+
+### Return type
+
+[**AIConnectorOutput**](AIConnectorOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## ai_connector_list
+
+> <ListItemsInPathOutput> ai_connector_list(ai_connector_list)
+
+
+
+### Examples
+
+```ruby
+require 'time'
+require 'akeyless'
+
+api_instance = Akeyless::V2Api.new
+ai_connector_list = Akeyless::AiConnectorList.new # AiConnectorList | 
+
+begin
+  
+  result = api_instance.ai_connector_list(ai_connector_list)
+  p result
+rescue Akeyless::ApiError => e
+  puts "Error when calling V2Api->ai_connector_list: #{e}"
+end
+```
+
+#### Using the ai_connector_list_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<ListItemsInPathOutput>, Integer, Hash)> ai_connector_list_with_http_info(ai_connector_list)
+
+```ruby
+begin
+  
+  data, status_code, headers = api_instance.ai_connector_list_with_http_info(ai_connector_list)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <ListItemsInPathOutput>
+rescue Akeyless::ApiError => e
+  puts "Error when calling V2Api->ai_connector_list_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **ai_connector_list** | [**AiConnectorList**](AiConnectorList.md) |  |  |
+
+### Return type
+
+[**ListItemsInPathOutput**](ListItemsInPathOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## ai_connector_remove
+
+> <AIConnectorOutput> ai_connector_remove(ai_connector_remove)
+
+
+
+### Examples
+
+```ruby
+require 'time'
+require 'akeyless'
+
+api_instance = Akeyless::V2Api.new
+ai_connector_remove = Akeyless::AiConnectorRemove.new({name: 'name_example'}) # AiConnectorRemove | 
+
+begin
+  
+  result = api_instance.ai_connector_remove(ai_connector_remove)
+  p result
+rescue Akeyless::ApiError => e
+  puts "Error when calling V2Api->ai_connector_remove: #{e}"
+end
+```
+
+#### Using the ai_connector_remove_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<AIConnectorOutput>, Integer, Hash)> ai_connector_remove_with_http_info(ai_connector_remove)
+
+```ruby
+begin
+  
+  data, status_code, headers = api_instance.ai_connector_remove_with_http_info(ai_connector_remove)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <AIConnectorOutput>
+rescue Akeyless::ApiError => e
+  puts "Error when calling V2Api->ai_connector_remove_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **ai_connector_remove** | [**AiConnectorRemove**](AiConnectorRemove.md) |  |  |
+
+### Return type
+
+[**AIConnectorOutput**](AIConnectorOutput.md)
 
 ### Authorization
 
@@ -32714,6 +32905,68 @@ No authorization required
 - **Accept**: application/json
 
 
+## target_create_generic_acme
+
+> <TargetCreateOutput> target_create_generic_acme(target_create_generic_acme)
+
+
+
+### Examples
+
+```ruby
+require 'time'
+require 'akeyless'
+
+api_instance = Akeyless::V2Api.new
+target_create_generic_acme = Akeyless::TargetCreateGenericACME.new({acme_url: 'acme_url_example', email: 'email_example', name: 'name_example'}) # TargetCreateGenericACME | 
+
+begin
+  
+  result = api_instance.target_create_generic_acme(target_create_generic_acme)
+  p result
+rescue Akeyless::ApiError => e
+  puts "Error when calling V2Api->target_create_generic_acme: #{e}"
+end
+```
+
+#### Using the target_create_generic_acme_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<TargetCreateOutput>, Integer, Hash)> target_create_generic_acme_with_http_info(target_create_generic_acme)
+
+```ruby
+begin
+  
+  data, status_code, headers = api_instance.target_create_generic_acme_with_http_info(target_create_generic_acme)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <TargetCreateOutput>
+rescue Akeyless::ApiError => e
+  puts "Error when calling V2Api->target_create_generic_acme_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **target_create_generic_acme** | [**TargetCreateGenericACME**](TargetCreateGenericACME.md) |  |  |
+
+### Return type
+
+[**TargetCreateOutput**](TargetCreateOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
 ## target_create_github
 
 > <TargetCreateOutput> target_create_github(target_create_github)
@@ -35613,6 +35866,68 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **target_update_gemini** | [**TargetUpdateGemini**](TargetUpdateGemini.md) |  |  |
+
+### Return type
+
+[**TargetUpdateOutput**](TargetUpdateOutput.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## target_update_generic_acme
+
+> <TargetUpdateOutput> target_update_generic_acme(target_update_generic_acme)
+
+
+
+### Examples
+
+```ruby
+require 'time'
+require 'akeyless'
+
+api_instance = Akeyless::V2Api.new
+target_update_generic_acme = Akeyless::TargetUpdateGenericACME.new({name: 'name_example'}) # TargetUpdateGenericACME | 
+
+begin
+  
+  result = api_instance.target_update_generic_acme(target_update_generic_acme)
+  p result
+rescue Akeyless::ApiError => e
+  puts "Error when calling V2Api->target_update_generic_acme: #{e}"
+end
+```
+
+#### Using the target_update_generic_acme_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<TargetUpdateOutput>, Integer, Hash)> target_update_generic_acme_with_http_info(target_update_generic_acme)
+
+```ruby
+begin
+  
+  data, status_code, headers = api_instance.target_update_generic_acme_with_http_info(target_update_generic_acme)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <TargetUpdateOutput>
+rescue Akeyless::ApiError => e
+  puts "Error when calling V2Api->target_update_generic_acme_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **target_update_generic_acme** | [**TargetUpdateGenericACME**](TargetUpdateGenericACME.md) |  |  |
 
 ### Return type
 

@@ -7,6 +7,7 @@
 | **access_key** | **String** | AWS secret access key |  |
 | **access_key_id** | **String** | AWS access key ID |  |
 | **comment** | **String** | Deprecated - use description | [optional] |
+| **custom_field** | **Hash&lt;String, String&gt;** | Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1&#x3D;value1 -c fieldName2&#x3D;value2 | [optional] |
 | **description** | **String** | Description of the object | [optional] |
 | **generate_external_id** | **Boolean** | A unique auto-generated value used in your AWS account when configuring your AWS IAM role to securely delegate access to Akeyless. Relevant only when using GW cloud ID | [optional] |
 | **json** | **Boolean** | Set output format to JSON | [optional][default to false] |
@@ -35,6 +36,7 @@ instance = Akeyless::UpdateAWSTarget.new(
   access_key: null,
   access_key_id: null,
   comment: null,
+  custom_field: null,
   description: null,
   generate_external_id: null,
   json: null,

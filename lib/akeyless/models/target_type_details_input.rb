@@ -55,6 +55,8 @@ module Akeyless
 
     attr_accessor :gemini_target_details
 
+    attr_accessor :generic_acme_target_details
+
     attr_accessor :github_target_details
 
     attr_accessor :gitlab_target_details
@@ -132,6 +134,7 @@ module Akeyless
         :'f5_big_ip_target_details' => :'f5_big_ip_target_details',
         :'gcp_target_details' => :'gcp_target_details',
         :'gemini_target_details' => :'gemini_target_details',
+        :'generic_acme_target_details' => :'generic_acme_target_details',
         :'github_target_details' => :'github_target_details',
         :'gitlab_target_details' => :'gitlab_target_details',
         :'gke_target_details' => :'gke_target_details',
@@ -190,6 +193,7 @@ module Akeyless
         :'f5_big_ip_target_details' => :'F5BigIpTargetDetails',
         :'gcp_target_details' => :'GcpTargetDetails',
         :'gemini_target_details' => :'GeminiTargetDetails',
+        :'generic_acme_target_details' => :'GenericACMETargetDetails',
         :'github_target_details' => :'GithubTargetDetails',
         :'gitlab_target_details' => :'GitlabTargetDetails',
         :'gke_target_details' => :'GKETargetDetails',
@@ -319,6 +323,10 @@ module Akeyless
 
       if attributes.key?(:'gemini_target_details')
         self.gemini_target_details = attributes[:'gemini_target_details']
+      end
+
+      if attributes.key?(:'generic_acme_target_details')
+        self.generic_acme_target_details = attributes[:'generic_acme_target_details']
       end
 
       if attributes.key?(:'github_target_details')
@@ -470,6 +478,7 @@ module Akeyless
           f5_big_ip_target_details == o.f5_big_ip_target_details &&
           gcp_target_details == o.gcp_target_details &&
           gemini_target_details == o.gemini_target_details &&
+          generic_acme_target_details == o.generic_acme_target_details &&
           github_target_details == o.github_target_details &&
           gitlab_target_details == o.gitlab_target_details &&
           gke_target_details == o.gke_target_details &&
@@ -508,7 +517,7 @@ module Akeyless
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [aerospike_target_details, alicloud_target_details, anthropic_target_details, artifactory_target_details, atlassian_target_details, aws_target_details, azure_target_details, bedrock_target_details, chef_target_details, cloudflare_target_details, custom_dns_target_details, custom_llm_target_details, custom_target_details, db_target_details, digicert_target_details, dockerhub_target_details, eks_target_details, f5_big_ip_target_details, gcp_target_details, gemini_target_details, github_target_details, gitlab_target_details, gke_target_details, globalsign_atlas_target_details, globalsign_target_details, godaddy_target_details, google_trust_target_details, grok_target_details, hashi_vault_target_details, keycloak_target_details, ldap_target_details, letsencrypt_target_details, linked_target_details, mongo_db_target_details, native_k8s_target_details, okta_target_details, openai_target_details, ping_target_details, rabbit_mq_target_details, salesforce_target_details, sectigo_target_details, splunk_target_details, ssh_target_details, venafi_target_details, web_target_details, windows_target_details, zerossl_target_details].hash
+      [aerospike_target_details, alicloud_target_details, anthropic_target_details, artifactory_target_details, atlassian_target_details, aws_target_details, azure_target_details, bedrock_target_details, chef_target_details, cloudflare_target_details, custom_dns_target_details, custom_llm_target_details, custom_target_details, db_target_details, digicert_target_details, dockerhub_target_details, eks_target_details, f5_big_ip_target_details, gcp_target_details, gemini_target_details, generic_acme_target_details, github_target_details, gitlab_target_details, gke_target_details, globalsign_atlas_target_details, globalsign_target_details, godaddy_target_details, google_trust_target_details, grok_target_details, hashi_vault_target_details, keycloak_target_details, ldap_target_details, letsencrypt_target_details, linked_target_details, mongo_db_target_details, native_k8s_target_details, okta_target_details, openai_target_details, ping_target_details, rabbit_mq_target_details, salesforce_target_details, sectigo_target_details, splunk_target_details, ssh_target_details, venafi_target_details, web_target_details, windows_target_details, zerossl_target_details].hash
     end
 
     # Builds the object from hash

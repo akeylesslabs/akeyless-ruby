@@ -16,19 +16,19 @@ require 'time'
 module Akeyless
   # gatewayUpdateTmpUsers is a command that returns gateway configuration [Deprecated: Use dynamic-secret-tmp-creds-update command]
   class GatewayUpdateTmpUsers
-    # Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.
+    # Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
     attr_accessor :ara_enabled
 
-    # EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.
+    # Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
     attr_accessor :enable_agentic_runtime_authority
 
-    # Turns on AI Quorum checks for this item.
+    # Deprecated, use update-item. Turns on AI Quorum checks for this item.
     attr_accessor :enable_ai_quorum
 
     # Host
     attr_accessor :host
 
-    # Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).
+    # Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
     attr_accessor :input_rule
 
     # Set output format to JSON
@@ -40,7 +40,7 @@ module Akeyless
     # New TTL in Minutes
     attr_accessor :new_ttl_min
 
-    # Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    # Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     attr_accessor :output_rule
 
     # If set, dry-run will be skipped [true/false]

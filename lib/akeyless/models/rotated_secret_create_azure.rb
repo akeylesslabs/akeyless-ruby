@@ -24,7 +24,7 @@ module Akeyless
     # Id of the azure app that hold the serect to be rotated (relevant only for rotator-type=api-key)
     attr_accessor :application_id
 
-    # Enable or disable Agentic Runtime Authority rule enforcement for this item. When false, user-defined input/output rules are stored but not enforced; the base security validation still runs.  AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes its wire value (see akl.OptionalBool) so an explicit false survives the curl-proxy relay instead of being dropped like a default-false bool flag.
+    # Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
     attr_accessor :ara_enabled
 
     # The credentials to connect with use-user-creds/use-target-creds
@@ -32,16 +32,19 @@ module Akeyless
 
     attr_accessor :auto_rotate
 
+    # Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    attr_accessor :custom_field
+
     # Protection from accidental deletion of this object [true/false]
     attr_accessor :delete_protection
 
     # Description of the object
     attr_accessor :description
 
-    # EnableAra is the documented spelling of AraEnabled. Both set the same field; --ara-enabled shipped first and stays as an undocumented alias so existing scripts and the Terraform provider keep working.
+    # Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
     attr_accessor :enable_agentic_runtime_authority
 
-    # Turns on AI Quorum checks for this item.
+    # Deprecated, use update-item. Turns on AI Quorum checks for this item.
     attr_accessor :enable_ai_quorum
 
     # If set, explicitly provide the storage account details [true/false]
@@ -59,7 +62,7 @@ module Akeyless
     # When to create the new version relative to the rotation date [after/before]
     attr_accessor :grace_rotation_timing
 
-    # Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    # Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
     attr_accessor :input_rule
 
     # Additional custom fields to associate with the item
@@ -85,7 +88,7 @@ module Akeyless
     # Rotated secret name
     attr_accessor :name
 
-    # Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    # Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     attr_accessor :output_rule
 
     # The password for the user principal name to rotate (relevant only for rotator-type=password)
@@ -100,7 +103,7 @@ module Akeyless
     # The name of the storage account (only relevant when explicitly-set-sa=true)
     attr_accessor :resource_name
 
-    # StringOrBool accepts JSON strings, booleans, and numbers for backward compatibility with older SDK versions that send boolean values for rotate-after-disconnect.
+    # Rotate after SRA session ends [false/true/0 (immediate) or minutes to delay]
     attr_accessor :rotate_after_disconnect
 
     # Rotate this secret after it is unlocked
@@ -175,6 +178,7 @@ module Akeyless
         :'ara_enabled' => :'ara-enabled',
         :'authentication_credentials' => :'authentication-credentials',
         :'auto_rotate' => :'auto-rotate',
+        :'custom_field' => :'custom-field',
         :'delete_protection' => :'delete_protection',
         :'description' => :'description',
         :'enable_agentic_runtime_authority' => :'enable-agentic-runtime-authority',
@@ -238,6 +242,7 @@ module Akeyless
         :'ara_enabled' => :'Boolean',
         :'authentication_credentials' => :'String',
         :'auto_rotate' => :'String',
+        :'custom_field' => :'Hash<String, String>',
         :'delete_protection' => :'String',
         :'description' => :'String',
         :'enable_agentic_runtime_authority' => :'Boolean',
@@ -332,6 +337,12 @@ module Akeyless
 
       if attributes.key?(:'auto_rotate')
         self.auto_rotate = attributes[:'auto_rotate']
+      end
+
+      if attributes.key?(:'custom_field')
+        if (value = attributes[:'custom_field']).is_a?(Hash)
+          self.custom_field = value
+        end
       end
 
       if attributes.key?(:'delete_protection')
@@ -586,6 +597,7 @@ module Akeyless
           ara_enabled == o.ara_enabled &&
           authentication_credentials == o.authentication_credentials &&
           auto_rotate == o.auto_rotate &&
+          custom_field == o.custom_field &&
           delete_protection == o.delete_protection &&
           description == o.description &&
           enable_agentic_runtime_authority == o.enable_agentic_runtime_authority &&
@@ -643,7 +655,7 @@ module Akeyless
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [api_id, api_key, application_id, ara_enabled, authentication_credentials, auto_rotate, delete_protection, description, enable_agentic_runtime_authority, enable_ai_quorum, explicitly_set_sa, grace_rotation, grace_rotation_hour, grace_rotation_interval, grace_rotation_timing, input_rule, item_custom_fields, json, key, lock_during_sra_session, lock_on_read, lock_ttl, max_versions, name, output_rule, password, password_length, resource_group_name, resource_name, rotate_after_disconnect, rotate_on_unlock, rotation_event_in, rotation_hour, rotation_interval, rotator_type, secure_access_disable_concurrent_connections, secure_access_enable, secure_access_url, secure_access_web, secure_access_web_browsing, secure_access_web_proxy, skip_dry_run, storage_account_key_name, tags, target_name, token, uid_token, use_capital_letters, use_lower_letters, use_numbers, use_special_characters, username].hash
+      [api_id, api_key, application_id, ara_enabled, authentication_credentials, auto_rotate, custom_field, delete_protection, description, enable_agentic_runtime_authority, enable_ai_quorum, explicitly_set_sa, grace_rotation, grace_rotation_hour, grace_rotation_interval, grace_rotation_timing, input_rule, item_custom_fields, json, key, lock_during_sra_session, lock_on_read, lock_ttl, max_versions, name, output_rule, password, password_length, resource_group_name, resource_name, rotate_after_disconnect, rotate_on_unlock, rotation_event_in, rotation_hour, rotation_interval, rotator_type, secure_access_disable_concurrent_connections, secure_access_enable, secure_access_url, secure_access_web, secure_access_web_browsing, secure_access_web_proxy, skip_dry_run, storage_account_key_name, tags, target_name, token, uid_token, use_capital_letters, use_lower_letters, use_numbers, use_special_characters, username].hash
     end
 
     # Builds the object from hash

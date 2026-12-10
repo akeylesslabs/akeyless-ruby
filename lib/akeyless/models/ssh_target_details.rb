@@ -18,6 +18,8 @@ module Akeyless
     # AuthType is a non-secret auth indication (password | private_key). Prefer Target.Attributes[auth_type] for list responses; this field may be populated on get-target-details for convenience.
     attr_accessor :auth_type
 
+    attr_accessor :custom_fields
+
     attr_accessor :host
 
     attr_accessor :password
@@ -34,6 +36,7 @@ module Akeyless
     def self.attribute_map
       {
         :'auth_type' => :'auth_type',
+        :'custom_fields' => :'custom_fields',
         :'host' => :'host',
         :'password' => :'password',
         :'port' => :'port',
@@ -52,6 +55,7 @@ module Akeyless
     def self.openapi_types
       {
         :'auth_type' => :'String',
+        :'custom_fields' => :'Hash<String, String>',
         :'host' => :'String',
         :'password' => :'String',
         :'port' => :'String',
@@ -84,6 +88,12 @@ module Akeyless
 
       if attributes.key?(:'auth_type')
         self.auth_type = attributes[:'auth_type']
+      end
+
+      if attributes.key?(:'custom_fields')
+        if (value = attributes[:'custom_fields']).is_a?(Hash)
+          self.custom_fields = value
+        end
       end
 
       if attributes.key?(:'host')
@@ -132,6 +142,7 @@ module Akeyless
       return true if self.equal?(o)
       self.class == o.class &&
           auth_type == o.auth_type &&
+          custom_fields == o.custom_fields &&
           host == o.host &&
           password == o.password &&
           port == o.port &&
@@ -149,7 +160,7 @@ module Akeyless
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [auth_type, host, password, port, private_key, private_key_password, username].hash
+      [auth_type, custom_fields, host, password, port, private_key, private_key_password, username].hash
     end
 
     # Builds the object from hash

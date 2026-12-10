@@ -25,6 +25,9 @@ module Akeyless
     # Deprecated - use description
     attr_accessor :comment
 
+    # Additional custom fields to associate with the item, to specify multiple fields repeat the argument: --custom-field fieldName1=value1 -c fieldName2=value2
+    attr_accessor :custom_field
+
     # Description of the object
     attr_accessor :description
 
@@ -76,6 +79,7 @@ module Akeyless
         :'access_key' => :'access-key',
         :'access_key_id' => :'access-key-id',
         :'comment' => :'comment',
+        :'custom_field' => :'custom-field',
         :'description' => :'description',
         :'generate_external_id' => :'generate-external-id',
         :'json' => :'json',
@@ -105,6 +109,7 @@ module Akeyless
         :'access_key' => :'String',
         :'access_key_id' => :'String',
         :'comment' => :'String',
+        :'custom_field' => :'Hash<String, String>',
         :'description' => :'String',
         :'generate_external_id' => :'Boolean',
         :'json' => :'Boolean',
@@ -158,6 +163,12 @@ module Akeyless
 
       if attributes.key?(:'comment')
         self.comment = attributes[:'comment']
+      end
+
+      if attributes.key?(:'custom_field')
+        if (value = attributes[:'custom_field']).is_a?(Hash)
+          self.custom_field = value
+        end
       end
 
       if attributes.key?(:'description')
@@ -265,6 +276,7 @@ module Akeyless
           access_key == o.access_key &&
           access_key_id == o.access_key_id &&
           comment == o.comment &&
+          custom_field == o.custom_field &&
           description == o.description &&
           generate_external_id == o.generate_external_id &&
           json == o.json &&
@@ -291,7 +303,7 @@ module Akeyless
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [access_key, access_key_id, comment, description, generate_external_id, json, key, lock_on_read, lock_ttl, max_versions, name, region, role_arn, rotate_on_unlock, session_token, token, uid_token, use_gw_cloud_identity].hash
+      [access_key, access_key_id, comment, custom_field, description, generate_external_id, json, key, lock_on_read, lock_ttl, max_versions, name, region, role_arn, rotate_on_unlock, session_token, token, uid_token, use_gw_cloud_identity].hash
     end
 
     # Builds the object from hash

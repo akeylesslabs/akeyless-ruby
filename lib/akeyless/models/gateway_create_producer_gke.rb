@@ -16,16 +16,16 @@ require 'time'
 module Akeyless
   # gatewayCreateProducerGke is a command that creates gke producer [Deprecated: Use dynamic-secret-create-gke command]
   class GatewayCreateProducerGke
-    # Enable or disable Agentic Runtime Authority rule enforcement for this item. Mirrors commands.AgenticRulesParams.AraEnabled.
+    # Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
     attr_accessor :ara_enabled
 
     # Protection from accidental deletion of this object [true/false]
     attr_accessor :delete_protection
 
-    # EnableAra is the documented spelling of AraEnabled; --ara-enabled shipped first and stays as an undocumented alias.
+    # Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
     attr_accessor :enable_agentic_runtime_authority
 
-    # Turns on AI Quorum checks for this item.
+    # Deprecated, use update-item. Turns on AI Quorum checks for this item.
     attr_accessor :enable_ai_quorum
 
     # GKE Service Account key file path
@@ -43,7 +43,7 @@ module Akeyless
     # GKE service account email
     attr_accessor :gke_service_account_email
 
-    # Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input) Mirrors commands.AgenticRulesParams — kept separate because ResourceDS cannot embed it (different package, different struct layout).
+    # Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
     attr_accessor :input_rule
 
     # Additional custom fields to associate with the item
@@ -55,7 +55,7 @@ module Akeyless
     # Dynamic secret name
     attr_accessor :name
 
-    # Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    # Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     attr_accessor :output_rule
 
     # Dynamic producer encryption key
@@ -184,6 +184,8 @@ module Akeyless
         :'ara_enabled',
         :'enable_agentic_runtime_authority',
         :'enable_ai_quorum',
+        :'secure_access_allow_port_forwading',
+        :'secure_access_allow_port_forwarding',
         :'skip_dry_run',
       ])
     end

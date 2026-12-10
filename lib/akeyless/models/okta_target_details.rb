@@ -16,6 +16,8 @@ require 'time'
 module Akeyless
   # OktaTargetDetails defines details for an Okta target
   class OktaTargetDetails
+    attr_accessor :custom_fields
+
     attr_accessor :okta_api_token
 
     attr_accessor :okta_url
@@ -23,6 +25,7 @@ module Akeyless
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
+        :'custom_fields' => :'custom_fields',
         :'okta_api_token' => :'okta_api_token',
         :'okta_url' => :'okta_url'
       }
@@ -36,6 +39,7 @@ module Akeyless
     # Attribute type mapping.
     def self.openapi_types
       {
+        :'custom_fields' => :'Hash<String, String>',
         :'okta_api_token' => :'String',
         :'okta_url' => :'String'
       }
@@ -61,6 +65,12 @@ module Akeyless
         end
         h[k.to_sym] = v
       }
+
+      if attributes.key?(:'custom_fields')
+        if (value = attributes[:'custom_fields']).is_a?(Hash)
+          self.custom_fields = value
+        end
+      end
 
       if attributes.key?(:'okta_api_token')
         self.okta_api_token = attributes[:'okta_api_token']
@@ -91,6 +101,7 @@ module Akeyless
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
+          custom_fields == o.custom_fields &&
           okta_api_token == o.okta_api_token &&
           okta_url == o.okta_url
     end
@@ -104,7 +115,7 @@ module Akeyless
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [okta_api_token, okta_url].hash
+      [custom_fields, okta_api_token, okta_url].hash
     end
 
     # Builds the object from hash

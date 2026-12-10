@@ -17,10 +17,13 @@ module Akeyless
   class CreatePKICertIssuerOutput
     attr_accessor :name
 
+    attr_accessor :ra_key_name
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
-        :'name' => :'name'
+        :'name' => :'name',
+        :'ra_key_name' => :'ra_key_name'
       }
     end
 
@@ -32,7 +35,8 @@ module Akeyless
     # Attribute type mapping.
     def self.openapi_types
       {
-        :'name' => :'String'
+        :'name' => :'String',
+        :'ra_key_name' => :'String'
       }
     end
 
@@ -60,6 +64,10 @@ module Akeyless
       if attributes.key?(:'name')
         self.name = attributes[:'name']
       end
+
+      if attributes.key?(:'ra_key_name')
+        self.ra_key_name = attributes[:'ra_key_name']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -82,7 +90,8 @@ module Akeyless
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
-          name == o.name
+          name == o.name &&
+          ra_key_name == o.ra_key_name
     end
 
     # @see the `==` method
@@ -94,7 +103,7 @@ module Akeyless
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [name].hash
+      [name, ra_key_name].hash
     end
 
     # Builds the object from hash

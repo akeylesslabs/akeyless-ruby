@@ -20,13 +20,13 @@ module Akeyless
     # for personal password manager
     attr_accessor :accessibility
 
-    # Enable or disable Agentic Runtime Authority rule enforcement for this item. When false, user-defined input/output rules are stored but not enforced; the base security validation still runs.  AraEnabled is tri-state (nil/true/false), not a plain bool: it self-encodes its wire value (see akl.OptionalBool) so an explicit false survives the curl-proxy relay instead of being dropped like a default-false bool flag.
+    # Deprecated, use update-item. Enable or disable Agentic Runtime Authority rule enforcement for this item.
     attr_accessor :ara_enabled
 
     # Trigger an event when a secret value changed [true/false] (Relevant only for Static Secret)
     attr_accessor :change_event
 
-    # For Password Management use, additional fields
+    # Additional fields, for type 'password' or for a json/key-value format secret
     attr_accessor :custom_field
 
     # Protection from accidental deletion of this object [true/false]
@@ -35,10 +35,10 @@ module Akeyless
     # Description of the object
     attr_accessor :description
 
-    # EnableAra is the documented spelling of AraEnabled. Both set the same field; --ara-enabled shipped first and stays as an undocumented alias so existing scripts and the Terraform provider keep working.
+    # Deprecated, use update-item. Turns Agentic Runtime Authority on or off for this item.
     attr_accessor :enable_agentic_runtime_authority
 
-    # Turns on AI Quorum checks for this item.
+    # Deprecated, use update-item. Turns on AI Quorum checks for this item.
     attr_accessor :enable_ai_quorum
 
     # Secret format [text/json/key-value] (relevant only for type 'generic')
@@ -50,7 +50,7 @@ module Akeyless
     # For Password Management use, reflect the website context
     attr_accessor :inject_url
 
-    # Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
+    # Deprecated, use update-item. Agentic input rule in name=...,rule=... format (e.g. name=rule1,rule=Sanitize input)
     attr_accessor :input_rule
 
     # Additional custom fields to associate with the item
@@ -80,7 +80,7 @@ module Akeyless
     # Secret name
     attr_accessor :name
 
-    # Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
+    # Deprecated, use update-item. Agentic output rule in name=...,rule=... format (e.g. name=rule1,rule=Mask secrets)
     attr_accessor :output_rule
 
     # For Password Management use, additional fields
